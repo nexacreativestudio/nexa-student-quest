@@ -1,0 +1,2166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Nexa Student Quest — Nexa Creative Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#17324f;--sky1:#7ed6ff;--sky2:#e8fbff;--gold:#ffc21c;--gold2:#ff9d00;--green:#22b573;--pink:#ff5d8f;--purple:#7c5cff;--card:#ffffff;--mut:#5b7a94}
+html,body{margin:0;height:100%;overflow-x:hidden}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,#c9f2d8);overflow:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer;border:0;min-height:40px}
+#app{overflow:hidden;height:100dvh;max-width:980px;margin:0 auto;display:flex;flex-direction:column;position:relative;padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.85;pointer-events:none;animation:drift 26s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:55%;height:180%;left:15%;top:-90%}.cloud:after{width:38%;height:130%;right:12%;top:-60%}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(40px)}}
+header{display:flex;align-items:center;gap:8px;z-index:3}
+.logo{display:flex;align-items:center;gap:8px;min-width:0}
+.logo h1{font-family:"Baloo 2",cursive;font-size:clamp(19px,4.6vw,30px);margin:0;line-height:.95;color:#0d3b66;text-shadow:0 2px 0 #fff}
+.logo small{display:block;font-family:Nunito;font-size:10px;font-weight:900;letter-spacing:.14em;color:#2b6ea3}
+.owl{width:46px;height:46px;flex:0 0 auto;filter:drop-shadow(0 3px 0 rgba(13,59,102,.25))}
+.pills{margin-left:auto;display:flex;gap:6px;align-items:center}
+.pill{display:flex;align-items:center;gap:5px;background:#fff;border:3px solid #0d3b66;border-radius:999px;padding:3px 10px 3px 4px;font-weight:900;font-size:15px;box-shadow:0 3px 0 #0d3b66}
+.coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff7b0,#ffd93b 42%,#ff9d00 78%);border:2px solid #c77400;display:grid;place-items:center;color:#8a5200;font-size:13px;font-weight:900;position:relative;overflow:hidden;flex:0 0 auto}
+.coin:after{content:"";position:absolute;inset:3px;border:2px dashed rgba(160,90,0,.55);border-radius:50%}
+.coin.big{width:64px;height:64px;font-size:30px;border-width:4px}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:#fff;border:3px solid #0d3b66;box-shadow:0 3px 0 #0d3b66;font-size:18px;display:grid;place-items:center;padding:0}
+.iconbtn:active,.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #0d3b66}
+main{flex:1;overflow-y:auto;overflow-x:hidden;z-index:2;padding:8px 2px 4px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.screen{display:none}.screen.on{display:block;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ages{display:flex;gap:6px;margin:2px 0 8px}
+.ages button{flex:1;border-radius:14px;background:rgba(255,255,255,.75);border:3px solid rgba(13,59,102,.25);font-weight:900;color:var(--mut);padding:6px 2px;font-size:14px}
+.ages button.sel{background:#0d3b66;color:#fff;border-color:#0d3b66;box-shadow:0 3px 0 rgba(13,59,102,.4)}
+.ages small{display:block;font-size:10px;font-weight:800;opacity:.85}
+.mission{background:linear-gradient(120deg,#ff8a3d,#ff5d8f);color:#fff;border:3px solid #7a2340;border-radius:20px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 4px 0 #7a2340;margin-bottom:10px}
+.mission h2{margin:0;font-family:"Baloo 2";font-size:19px;line-height:1}
+.mission p{margin:3px 0 0;font-size:12.5px;font-weight:800;opacity:.95}
+.mission .go{margin-left:auto;background:#fff;color:#c2185b;border-radius:14px;font-weight:900;padding:9px 14px;box-shadow:0 3px 0 rgba(0,0,0,.25);flex:0 0 auto}
+.mapwrap{position:relative}
+.mapline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.islands{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.island{border-radius:22px;padding:12px 12px 10px;text-align:left;color:#fff;border:3px solid rgba(0,0,0,.28);box-shadow:0 5px 0 rgba(0,0,0,.28);position:relative;overflow:hidden;min-height:118px}
+.island:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.island .art{position:absolute;right:-8px;bottom:-10px;width:86px;height:86px;opacity:.95}
+.island h3{margin:0;padding-right:46px;font-family:"Baloo 2";font-size:21px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.island p{margin:3px 0 7px;font-size:12px;font-weight:800;opacity:.95;max-width:72%}
+.bar{height:10px;background:rgba(0,0,0,.28);border-radius:99px;overflow:hidden;width:68%}
+.bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .5s}
+.island .meta{font-size:11px;font-weight:900;margin-top:4px}
+.island.wide{grid-column:1/-1;min-height:96px}
+.island.wide p{max-width:78%}
+.rowbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.rowbtns button{background:#fff;border:3px solid #0d3b66;border-radius:16px;box-shadow:0 3px 0 #0d3b66;font-weight:900;color:#0d3b66;padding:8px 2px;font-size:12.5px;line-height:1.15}
+.rowbtns button span{display:block;font-size:19px;margin-bottom:2px}
+.badges{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+.badges::-webkit-scrollbar{display:none}
+.badge{flex:0 0 auto;width:74px;text-align:center;background:rgba(255,255,255,.85);border:2px solid rgba(13,59,102,.2);border-radius:16px;padding:7px 3px;font-size:10px;font-weight:900;color:var(--mut)}
+.badge .bico{font-size:24px;filter:grayscale(1);opacity:.35}
+.badge.got{border-color:var(--gold2);color:#8a5200;background:#fff8dc}
+.badge.got .bico{filter:none;opacity:1}
+.foot{text-align:center;font-size:11px;font-weight:800;color:#2b6ea3;padding:6px 0 0}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.qprog{flex:1;height:16px;background:#fff;border:3px solid #0d3b66;border-radius:99px;overflow:hidden}
+.qprog i{display:block;height:100%;background:linear-gradient(90deg,#22b573,#8ee63a);transition:width .4s}
+.qcard{background:var(--card);border:3px solid #0d3b66;border-radius:24px;box-shadow:0 5px 0 #0d3b66;padding:16px 14px;position:relative}
+.qtag{display:inline-block;background:#e3f2ff;color:#0d5a8a;font-weight:900;font-size:11px;border-radius:99px;padding:3px 10px;letter-spacing:.06em}
+.qtext{font-family:"Baloo 2";font-size:clamp(21px,5.4vw,30px);line-height:1.2;margin:10px 0 4px;color:#0d3b66;white-space:pre-line}
+.qsub{font-size:13px;font-weight:800;color:var(--mut);margin:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{background:#f4faff;border:3px solid #b9d9ef;border-radius:18px;padding:14px 8px;font-size:clamp(16px,4.4vw,20px);font-weight:900;color:#0d3b66;box-shadow:0 3px 0 #b9d9ef;min-height:58px;word-break:break-word}
+.opt:active{transform:translateY(2px)}
+.opt.good{background:#d9f7e3;border-color:var(--green);box-shadow:0 3px 0 var(--green)}
+.opt.bad{background:#ffe0e0;border-color:#e5484d;box-shadow:0 3px 0 #e5484d;animation:shake .35s}
+.opt:disabled{opacity:1}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{margin-top:12px;border-radius:16px;padding:11px 12px;font-weight:900;display:none}
+.feedback.on{display:block;animation:pop .25s}
+.feedback.good{background:#e6f9ec;color:#0c6b3a;border:2px solid #9fe3b8}
+.feedback.bad{background:#fff1f1;color:#9c1c22;border:2px solid #ffb3b3}
+.feedback p{margin:3px 0 0;font-size:13.5px;font-weight:800}
+.bigbtn{display:block;width:100%;margin-top:12px;background:var(--green);color:#fff;border:3px solid #0c6b3a;border-radius:18px;padding:13px;font-size:18px;font-weight:900;box-shadow:0 4px 0 #0c6b3a}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #0c6b3a}
+.bigbtn.blue{background:#1e88e5;border-color:#0d4d85;box-shadow:0 4px 0 #0d4d85}
+.bigbtn.ghost{background:#fff;color:#0d3b66;border-color:#0d3b66;box-shadow:0 4px 0 #0d3b66}
+.hintbtn{background:none;color:#2b6ea3;font-weight:900;font-size:13px;padding:8px}
+.coinburst{position:absolute;pointer-events:none;z-index:5;animation:burst 1s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(160deg);opacity:0}}
+/* results / panels */
+.panel{background:#fff;border:3px solid #0d3b66;border-radius:24px;box-shadow:0 5px 0 #0d3b66;padding:16px 14px}
+.panel h2{font-family:"Baloo 2";margin:0 0 4px;color:#0d3b66;font-size:24px;line-height:1.1}
+.panel p{font-weight:800;color:var(--mut);font-size:14px;line-height:1.45}
+.stars{font-size:52px;text-align:center;letter-spacing:8px;line-height:1.1}
+.stars .off{filter:grayscale(1);opacity:.3}
+.rewardline{display:flex;justify-content:center;gap:10px;align-items:center;font-weight:900;font-size:19px;margin:8px 0}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.stat{background:#f4faff;border:2px solid #d6ecfa;border-radius:16px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:#0d3b66}.stat span{font-size:11px;font-weight:900;color:var(--mut)}
+.mrow{display:flex;align-items:center;gap:9px;margin:10px 0;font-weight:900;font-size:14px}
+.mrow .nm{width:96px;flex:0 0 auto}
+.mrow .bar{flex:1;background:#e3eef6;height:14px}
+.mrow .pc{width:44px;text-align:right}
+input[type=text],input[type=number],select{width:100%;padding:12px;border:3px solid #b9d9ef;border-radius:14px;font:inherit;font-weight:900;font-size:17px;color:#0d3b66;background:#f8fcff;min-height:48px}
+label.fl{display:block;font-weight:900;font-size:13px;color:#0d3b66;margin:12px 0 5px}
+.shopitem{display:flex;gap:10px;align-items:center;border:2px solid #ffe1a8;background:#fffaf0;border-radius:16px;padding:11px;margin-top:9px}
+.shopitem b{color:#0d3b66}.shopitem p{margin:2px 0 0;font-size:12.5px}
+.shopitem a{margin-left:auto;flex:0 0 auto;background:#22b573;color:#fff;text-decoration:none;font-weight:900;border-radius:12px;padding:11px 13px;box-shadow:0 3px 0 #0c6b3a}
+.note{background:#eef7ff;border:2px dashed #9cc8e8;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:800;color:#24567d;margin-top:12px;line-height:1.5}
+/* overlays */
+.overlay{position:fixed;inset:0;background:rgba(9,38,66,.62);z-index:50;display:none;place-items:center;padding:16px;overflow:hidden}
+.overlay.on{display:grid}
+.sheet{background:#fff;border-radius:26px;overflow-x:hidden;border:3px solid #0d3b66;box-shadow:0 6px 0 #0d3b66;max-width:440px;width:min(440px,100%);min-width:0;padding:20px 18px;text-align:center;max-height:92dvh;overflow-y:auto}
+.sheet h2{font-family:"Baloo 2";margin:6px 0 4px;color:#0d3b66;font-size:26px;line-height:1.1}
+.sheet p{font-weight:800;color:var(--mut);line-height:1.5;font-size:14.5px}
+.tutarrow{font-size:54px;color:#ff5d00;line-height:1;animation:blinkArrow .55s ease-in-out infinite alternate;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+@keyframes blinkArrow{from{opacity:.25;transform:translateY(-6px) scale(.92)}to{opacity:1;transform:translateY(6px) scale(1.12)}}
+.tutdots{display:flex;gap:6px;justify-content:center;margin:12px 0 2px}
+.tutdots i{width:10px;height:10px;border-radius:50%;background:#cfe6f5}.tutdots i.on{background:#ff8a3d}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#0d3b66;color:#fff;font-weight:900;border-radius:16px;padding:12px 18px;z-index:80;transition:transform .3s;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.toast.on{transform:translate(-50%,0)}
+
+/* ===== v2 upgrade: mascot, level map, boss, spin, pets, confetti ===== */
+body{background:linear-gradient(180deg,#5ec8ff 0%,#aee9ff 42%,#e8fbff 68%,#b9efc6 100%)}
+#app:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-34px;top:-44px;background:radial-gradient(circle,#fff8b0,#ffd93b 62%,rgba(255,217,59,0) 72%);pointer-events:none}
+#app:after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:130px;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 30% 0%,#8fe3a0,#57c96f 70%);opacity:.55;pointer-events:none}
+header,main{position:relative}
+.owl{animation:bob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.mascotwrap{position:relative;flex:0 0 auto;width:58px;height:58px}
+.mascotwrap .owl{width:58px;height:58px}
+.mascotwrap .petbadge{position:absolute;right:-8px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #0d3b66;display:grid;place-items:center;font-size:17px;animation:bob 2s ease-in-out infinite reverse}
+.mission{position:relative;overflow:visible}
+.mission h2 .flame{font-size:14px;background:rgba(255,255,255,.25);border-radius:99px;padding:2px 8px;vertical-align:2px}
+.levelstrip{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.92);border:3px solid #0d3b66;border-radius:18px;box-shadow:0 4px 0 #0d3b66;padding:7px 11px;margin-bottom:9px}
+.lvbadge{flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#7c5cff,#ec4899);color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;line-height:.9;text-align:center;border:2px solid #4c2bb3}
+.lvbadge small{display:block;font-size:8px;letter-spacing:.08em}.lvbadge b{font-size:19px}
+.levelstrip .lvmain{flex:1;min-width:0}
+.levelstrip .lvtop{display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#0d3b66}
+.levelstrip .lvtop span:last-child{color:var(--mut)}
+.xpbar{height:12px;background:#e3eef6;border-radius:99px;overflow:hidden;margin:3px 0 4px}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#ec4899,#ffc21c);border-radius:99px;transition:width .6s}
+.lvpath{display:flex;gap:3px}
+.lvpath i{flex:1;height:6px;border-radius:99px;background:#d6ecfa}
+.lvpath i.on{background:linear-gradient(90deg,#22b573,#8ee63a)}
+.lvpath i.now{background:#ffc21c;box-shadow:0 0 0 2px #ff9d00;animation:pulseDot 1s ease-in-out infinite alternate}
+@keyframes pulseDot{from{transform:scaleY(1)}to{transform:scaleY(1.7)}}
+.island{transition:transform .12s}
+.island:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.34),transparent 46%);pointer-events:none}
+.island .pips{display:flex;gap:2.5px;margin-top:5px;width:68%}
+.island .pips i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.35)}
+.island .pips i.on{background:#fff}
+.island .lvlchip{position:absolute;top:9px;right:9px;background:rgba(0,0,0,.28);color:#fff;font-size:10.5px;font-weight:900;border-radius:99px;padding:2px 8px;z-index:1}
+.rowbtns button{position:relative}
+.rowbtns button .dot{position:absolute;top:-6px;right:-4px;background:#ff5d00;color:#fff;font-size:10px;font-weight:900;border-radius:99px;padding:2px 7px;border:2px solid #fff;animation:pulseDot .8s ease-in-out infinite alternate}
+.rowbtns button.bossbtn{background:linear-gradient(140deg,#3b1d5e,#7c2d6e);color:#fff;border-color:#2a1245;box-shadow:0 3px 0 #2a1245}
+.rowbtns button.spinbtn{background:linear-gradient(140deg,#fff3c4,#ffd93b);border-color:#b26a00;box-shadow:0 3px 0 #b26a00;color:#7a4a00}
+.petstrip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.85);border:2px solid rgba(13,59,102,.25);border-radius:16px;padding:6px 10px;margin-top:8px;width:100%;text-align:left}
+.petstrip .plabel{font-weight:900;color:#0d3b66;font-size:12px;line-height:1.1;flex:0 0 auto}
+.petstrip .plabel small{display:block;color:var(--mut);font-size:10px}
+.petcircles{display:flex;gap:5px;flex:1;justify-content:flex-end}
+.petcircles span{width:34px;height:34px;border-radius:50%;background:#eef7ff;border:2px solid #cfe6f5;display:grid;place-items:center;font-size:18px}
+.petcircles span.locked{filter:grayscale(1);opacity:.38}
+.petcircles span.sel{border-color:#ff9d00;background:#fff8dc;box-shadow:0 0 0 2px #ffc21c}
+.bossbar{display:none;align-items:center;gap:10px;background:linear-gradient(120deg,#2a1245,#5b21b6);color:#fff;border:3px solid #1b0b30;border-radius:18px;box-shadow:0 4px 0 #1b0b30;padding:8px 12px;margin-bottom:9px}
+.bossbar.on{display:flex}
+.bossface{font-size:38px;line-height:1;animation:bob 1.8s ease-in-out infinite}
+.bossface.hit{animation:bossHit .45s}
+@keyframes bossHit{25%{transform:translateX(-6px) rotate(-9deg) scale(1.15)}60%{transform:translateX(5px) rotate(7deg)}}
+.bossbar .bmain{flex:1;min-width:0}
+.bossbar b{font-family:"Baloo 2";font-size:16px}
+.hpbar{height:13px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:3px}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5d5d,#ff9d00);transition:width .5s}
+.hearts{font-size:17px;letter-spacing:2px;flex:0 0 auto}
+.mascotline{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.mascotline .mface{font-size:34px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.mascotline .mface.happy{animation:happyJump .55s}
+.mascotline .mface.sad{animation:shake .4s}
+@keyframes happyJump{40%{transform:translateY(-10px) scale(1.18) rotate(-6deg)}}
+.speech{position:relative;background:#fff;border:2.5px solid #0d3b66;border-radius:16px;padding:7px 12px;font-weight:900;font-size:13.5px;color:#0d3b66;box-shadow:0 3px 0 #0d3b66}
+.speech:before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;background:#fff;border-left:2.5px solid #0d3b66;border-bottom:2.5px solid #0d3b66;transform:translateY(-50%) rotate(45deg)}
+.streakpill{background:linear-gradient(140deg,#ff8a3d,#ff5d00);color:#fff;border-color:#9a3d00;box-shadow:0 3px 0 #9a3d00}
+.opt{position:relative}
+.opt .oletter{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#e3f2ff;color:#0d5a8a;font-size:13px;margin-right:6px;vertical-align:-4px}
+.opt.good .oletter{background:#22b573;color:#fff}.opt.bad .oletter{background:#e5484d;color:#fff}
+#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:90}
+.wheelwrap{position:relative;width:min(272px,78vw);aspect-ratio:1;margin:8px auto 4px}
+.wheelwrap .pointer{position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:34px;color:#ff5d00;z-index:3;text-shadow:0 2px 0 rgba(0,0,0,.2);line-height:1}
+#wheel{width:100%;height:100%;border-radius:50%;border:6px solid #0d3b66;box-shadow:0 6px 0 #0d3b66, inset 0 0 0 4px #fff;transition:transform 4.6s cubic-bezier(.12,.8,.08,1);overflow:hidden;background:#fff}
+#wheel svg{display:block;width:100%;height:100%}
+.wheelhub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+.petgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.petcard{background:#f4faff;border:3px solid #d6ecfa;border-radius:18px;padding:10px 4px 8px;text-align:center;font-weight:900;color:#0d3b66;font-size:12px;line-height:1.2}
+.petcard .pface{font-size:36px;line-height:1.15;display:block}
+.petcard small{display:block;color:var(--mut);font-size:10px;font-weight:800;margin-top:2px}
+.petcard.locked{opacity:.75}.petcard.locked .pface{filter:grayscale(1);opacity:.4}
+.petcard.sel{border-color:#ff9d00;background:#fff8dc;box-shadow:0 3px 0 #ff9d00}
+.badgegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.badgegrid .badge{width:auto}
+.celebrate{font-size:56px;line-height:1.1;animation:happyJump .7s ease-in-out infinite alternate}
+
+.levelbanner{display:flex;align-items:center;gap:9px;background:#0d3b66;color:#fff;border:3px solid #082a4a;border-radius:16px;box-shadow:0 3px 0 #082a4a;padding:7px 8px 7px 13px;margin:2px 0 8px}
+.levelbanner b{font-family:"Baloo 2";font-size:16.5px;line-height:1.05;display:block}
+.levelbanner small{font-size:11px;font-weight:800;opacity:.85}
+.levelbanner .changebtn{margin-left:auto;background:#ffc21c;color:#5c3d00;border-radius:12px;font-weight:900;padding:8px 13px;box-shadow:0 3px 0 #b26a00;flex:0 0 auto}
+.ageopts{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin:14px 0 6px;text-align:left}
+.ageopt{display:flex;align-items:center;gap:12px;background:#f4faff;border:3px solid #b9d9ef;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 3px 0 #b9d9ef;width:100%}
+.ageopt:active{transform:translateY(2px);box-shadow:0 1px 0 #b9d9ef}
+.ageopt .aemoji{font-size:34px;line-height:1}
+.ageopt b{font-family:"Baloo 2";font-size:19px;color:#0d3b66;display:block;line-height:1.05}
+.ageopt .alevel{display:inline-block;background:#7c5cff;color:#fff;font-size:11px;font-weight:900;border-radius:99px;padding:2px 9px;margin:3px 0}
+.ageopt small{display:block;color:var(--mut);font-weight:800;font-size:12px}
+.ageopt.sel{border-color:#ff9d00;background:#fff8dc;box-shadow:0 3px 0 #ff9d00}
+.ageopt .acheck{margin-left:auto;font-size:22px;color:#22b573;font-weight:900}
+.truststrip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.truststrip span{background:#e6f9ec;border:2px solid #9fe3b8;color:#0c6b3a;font-weight:900;font-size:12px;border-radius:99px;padding:5px 11px}
+.whyrecommend{background:#fff8dc;border:2px solid #ffe1a8;border-radius:16px;padding:11px 14px;margin:12px 0}
+.whyrecommend b{color:#0d3b66}
+.whyrecommend ul{margin:6px 0 2px;padding-left:19px;font-weight:800;color:#5b4a1f;font-size:13.5px;line-height:1.55}
+.bigbtn.wa{background:#25d366;border-color:#128c4a;box-shadow:0 4px 0 #128c4a}
+.bigbtn.gold{background:linear-gradient(140deg,#ffb300,#ff8a00);border-color:#9a5b00;box-shadow:0 4px 0 #9a5b00}
+@media(max-width:520px){.levelbanner{padding:5px 6px 5px 11px;margin-bottom:6px}.levelbanner b{font-size:14.5px}.ageopt{padding:10px 12px}.ageopt .aemoji{font-size:28px}.ageopt b{font-size:17px}}
+
+@media(max-width:520px){
+ .mascotwrap{width:46px;height:46px}.mascotwrap .owl{width:46px;height:46px}
+ .mascotwrap .petbadge{width:25px;height:25px;font-size:14px;right:-6px}
+ .levelstrip{padding:5px 9px;margin-bottom:6px;border-radius:15px}.lvbadge{width:37px;height:37px}.lvbadge b{font-size:16px}
+ .island .pips{margin-top:3px}.petstrip{margin-top:6px;padding:5px 8px}
+ .petcircles{gap:3px;min-width:0}.petcircles span{width:24px;height:24px;font-size:13px;flex:0 0 auto}
+ .petstrip .plabel{font-size:11px}.petstrip .plabel small{font-size:9px;max-width:104px}
+ .pills .streakpill{display:none}.logo h1{font-size:16px}.owl{width:30px;height:30px}.iconbtn{width:34px;height:34px;font-size:15px}
+ .pill{font-size:12px;gap:3px}.pills{gap:4px}
+ .overlay{padding:10px}.ageopt{min-width:0}.ageopt>span:nth-child(2){min-width:0}
+ .rowbtns+.rowbtns{margin-top:6px}
+ .bossface{font-size:30px}.mascotline .mface{font-size:28px}.speech{font-size:12.5px;padding:6px 10px}
+ .petgrid,.badgegrid{grid-template-columns:repeat(3,1fr)}
+ .pill{padding:2px 7px 2px 3px}.coin{width:22px;height:22px}
+}
+
+@media(max-width:520px){
+ .opts{grid-template-columns:1fr 1fr}.logo small{display:none}.pill{font-size:13px;padding-right:7px}
+ #app{padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .owl{width:36px;height:36px}.logo h1{font-size:18px}.iconbtn{width:38px;height:38px}
+ main{padding-top:5px}
+ .ages{gap:5px;margin-bottom:6px}.ages button{padding:4px 1px;font-size:13px;border-radius:11px}.ages small{font-size:9px}
+ .mission{padding:7px 10px;margin-bottom:7px;border-radius:16px}.mission h2{font-size:16px}.mission p{font-size:11px;margin-top:1px}
+ .mission .go{padding:7px 12px}
+ .islands{gap:7px}.island{min-height:88px;padding:9px 10px 7px;border-radius:17px}
+ .island h3{font-size:17px}.island p{font-size:10.5px;margin:2px 0 5px;max-width:66%}
+ .island .art{width:62px;height:62px}.island .meta{font-size:10px}
+ .island.wide{min-height:74px}
+ .rowbtns{gap:6px;margin-top:7px}.rowbtns button{padding:6px 1px;font-size:11px;border-radius:13px}
+ .rowbtns button span{font-size:16px;margin-bottom:0}
+ .badges{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;overflow:visible;padding:7px 0 0}
+ .badge{width:auto;padding:5px 1px;font-size:8.5px;border-radius:12px}.badge .bico{font-size:17px}
+ .foot{font-size:10px;padding-top:4px}.foot .hintbtn{padding:3px}
+}
+@media(min-width:760px){.islands{grid-template-columns:repeat(3,1fr)}.island.wide{grid-column:auto}.opts{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ads: parent area + eligible student home only; hidden unless configured */
+.adslot{display:none;margin:14px 0;padding:12px;border:2px dashed #b9d9ef;border-radius:16px;background:#f4faff;text-align:center}
+.adslot.on{display:block}.adlabel{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#5b7a99}
+#studentAdArea{display:none;margin:10px 0}#studentAdArea.on{display:block}
+.sponsoritem,.affitem{display:block;margin:8px 0;padding:10px;border-radius:12px;background:#fff;border:2px solid #dceefb;color:#0d3b66;text-decoration:none;font-weight:800}
+#adOverlay .sheet{max-width:520px}#adCloseBtn[disabled]{opacity:.55}
+
+/* ===== improvement pass: groups, accessibility, gate, moments, print ===== */
+button{min-height:44px}
+body .iconbtn{width:44px;height:44px;min-width:44px;min-height:44px}
+.hintbtn{min-height:44px;padding:10px 14px}
+.mission .go,.levelbanner .changebtn{min-height:44px}
+.rowbtns button{min-height:58px}
+.opt{min-height:64px}
+.petstrip{min-height:56px}
+.ageopt{min-height:64px}
+:focus-visible{outline:4px solid #ff8a00;outline-offset:2px}
+.groupopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.groupcard{border-radius:20px;padding:16px 10px;text-align:center;border:3px solid #b9d9ef;background:#f4faff;box-shadow:0 4px 0 #b9d9ef;color:#0d3b66;min-height:118px}
+.groupcard .gemoji{font-size:40px;display:block;line-height:1.1}
+.groupcard b{font-family:"Baloo 2";font-size:20px;display:block;line-height:1.05}
+.groupcard small{display:block;font-weight:900;color:var(--mut);margin-top:3px}
+.groupcard.sel{border-color:#ff9d00;background:#fff8dc;box-shadow:0 4px 0 #ff9d00}
+.levelhint{font-weight:900;color:#0d3b66;margin:12px 0 2px}
+.speakrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.speakbtn{background:#e3f2ff;border:3px solid #0d3b66;color:#0d3b66;border-radius:14px;font-weight:900;padding:8px 14px;box-shadow:0 3px 0 #0d3b66;min-height:44px}
+.speakbtn[aria-pressed="true"]{background:#d9f7e3}
+.holdwrap{background:#eef7ff;border:2px dashed #9cc8e8;border-radius:16px;padding:12px;margin:12px 0}
+.holdbtn{width:100%;background:#0d3b66;color:#fff;border-radius:16px;font-weight:900;font-size:17px;padding:14px;min-height:56px;touch-action:none;user-select:none;-webkit-user-select:none}
+.holdbar{height:12px;background:#d6ecfa;border-radius:99px;overflow:hidden;margin-top:10px}
+.holdbar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#22b573,#8ee63a)}
+body.large-text{font-size:118%}
+body.large-text .qtext{font-size:clamp(27px,6.5vw,38px)}
+body.large-text .opt{font-size:clamp(20px,5.4vw,26px);min-height:76px}
+body.large-text .panel p,body.large-text .sheet p{font-size:17.5px}
+body.large-text .mission p{font-size:15px}
+body.large-text .island p{font-size:14px}
+body.large-text .speech{font-size:16.5px}
+body.large-text .bigbtn{font-size:21px}
+body.high-contrast{--ink:#000;--mut:#1f2937;background:#111827}
+body.high-contrast .qcard,body.high-contrast .panel,body.high-contrast .sheet{background:#fff;border-color:#000;box-shadow:0 5px 0 #000}
+body.high-contrast .opt{background:#fff;border-color:#000;color:#000;box-shadow:0 3px 0 #000}
+body.high-contrast .opt.good{background:#bbf7d0}body.high-contrast .opt.bad{background:#fecaca}
+body.high-contrast .speech{border-color:#000;color:#000}
+body.high-contrast .foot{color:#fff}
+body.high-contrast .logo h1{color:#fff;text-shadow:0 2px 0 #000}
+body.high-contrast :focus-visible{outline-color:#facc15}
+body.portal .portal-hide{display:none!important}
+.momentsheet{background:linear-gradient(160deg,#2a1245,#7c3aed 55%,#ec4899);color:#fff;border-color:#1b0b30}
+.momentsheet h2{color:#fff;font-size:34px}
+.momentsheet p{color:#fff;font-size:17px}
+.momentemoji{font-size:92px;line-height:1.1;animation:momentPop .8s ease-in-out infinite alternate}
+@keyframes momentPop{from{transform:scale(.92) rotate(-4deg)}to{transform:scale(1.12) rotate(4deg)}}
+.classrow{display:flex;justify-content:space-between;gap:8px;background:#f4faff;border:2px solid #d6ecfa;border-radius:12px;padding:9px 11px;margin-top:7px;font-weight:800;font-size:13px;text-align:left}
+#printPack{display:none}
+@media(max-width:520px){.groupopts{grid-template-columns:1fr 1fr}.groupcard b{font-size:17px}.groupcard{min-height:104px;padding:12px 6px}}
+@media print{
+  #app,.overlay,.toast,#confettiCanvas{display:none!important}
+  body{background:#fff;overflow:visible}
+  #printPack{display:block;color:#000;font-family:Arial,sans-serif;padding:24px}
+  #printPack .worksheet{page-break-after:always}
+  #printPack h1{font-size:24px}#printPack h2{font-size:19px}
+  #printPack li{margin:0 0 16px;font-size:15px;line-height:1.5}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="cloud" style="width:90px;height:26px;top:64px;left:4%"></div>
+  <div class="cloud" style="width:64px;height:20px;top:120px;right:6%;animation-delay:-12s"></div>
+  <header>
+    <div class="logo">
+      <svg class="owl" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="56" rx="36" ry="40" fill="#7c5cff"/><ellipse cx="50" cy="66" rx="22" ry="26" fill="#e9e2ff"/><circle cx="36" cy="42" r="13" fill="#fff"/><circle cx="64" cy="42" r="13" fill="#fff"/><circle cx="36" cy="44" r="6" fill="#17324f"/><circle cx="64" cy="44" r="6" fill="#17324f"/><path d="M44 56h12l-6 8z" fill="#ff9d00"/><path d="M20 26l14 8M80 26l-14 8" stroke="#5a3fd6" stroke-width="7" stroke-linecap="round"/><path d="M38 94h8M56 94h8" stroke="#ff9d00" stroke-width="6" stroke-linecap="round"/></svg>
+      <h1><span id="brandTitle">Nexa Student Quest</span><small id="brandSub">BY NEXA CREATIVE STUDIO</small></h1>
+    </div>
+    <div class="pills">
+      <div class="pill" title="Coins"><span class="coin">★</span><span id="coinCount">0</span></div>
+      <div class="pill" title="Stars"><span style="font-size:18px">⭐</span><span id="starCount">0</span></div>
+      <div class="pill streakpill" title="Day streak"><span style="font-size:16px">🔥</span><span id="streakCount">0</span></div>
+      <button class="iconbtn" id="soundBtn" aria-label="Sound on or off">🔊</button>
+      <button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HOME / MAP -->
+    <section class="screen on" id="scr-home">
+      <div class="levelbanner">
+        <div><b id="ageBannerText">Students (ages 9–18+) · Medium Level</b><small>All questions match this level</small></div>
+        <button class="changebtn" id="ageChangeBtn" aria-label="Change group and level">Change ⚙️</button>
+      </div>
+      <div class="mission" id="missionCard">
+        <div class="mascotwrap" aria-hidden="true">
+          <svg class="owl" viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="36" ry="40" fill="#7c5cff"/><ellipse cx="50" cy="66" rx="22" ry="26" fill="#e9e2ff"/><circle cx="36" cy="42" r="13" fill="#fff"/><circle cx="64" cy="42" r="13" fill="#fff"/><circle cx="36" cy="44" r="6" fill="#17324f"/><circle cx="64" cy="44" r="6" fill="#17324f"/><path d="M44 56h12l-6 8z" fill="#ff9d00"/><path d="M20 26l14 8M80 26l-14 8" stroke="#5a3fd6" stroke-width="7" stroke-linecap="round"/><path d="M38 94h8M56 94h8" stroke="#ff9d00" stroke-width="6" stroke-linecap="round"/></svg>
+          <span class="petbadge" id="petBadge">🐣</span>
+        </div>
+        <div><h2>Daily Mission <span class="flame" id="missionStreak">🔥 0-day streak</span></h2><p id="missionText">Hi, I am Nori the Owl! Answer 5 mixed questions. You earn coins for every correct answer.</p></div>
+        <button class="go" id="missionBtn">Start</button>
+      </div>
+      <div class="levelstrip" aria-label="Explorer level progress">
+        <div class="lvbadge"><span><small>LEVEL</small><b id="lvNum">1</b></span></div>
+        <div class="lvmain">
+          <div class="lvtop"><span id="lvTitle">Explorer Level 1</span><span id="lvNext">Next level soon</span></div>
+          <div class="xpbar"><i id="xpFill" style="width:0%"></i></div>
+          <div class="lvpath" id="lvPath"></div>
+        </div>
+      </div>
+      <div class="mapwrap">
+        <svg class="mapline" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true"><path d="M70 60 C 200 10, 330 80, 320 150 S 90 210, 80 280 S 300 360, 330 400" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round"/></svg>
+        <div class="islands" id="islands"></div>
+      </div>
+      <div class="rowbtns">
+        <button id="bossBtn" class="bossbtn"><span>🐲</span>Boss Quiz <b id="bossLevel"></b></button>
+        <button id="spinBtn" class="spinbtn"><span>🎡</span>Lucky Spin</button>
+        <button id="reviewBtn"><span>🔁</span>Review Island <b id="reviewCount"></b></button>
+        <button id="placementBtn"><span>🧭</span>Placement Check</button>
+      </div>
+      <div class="rowbtns">
+        <button id="petsBtn"><span>🐾</span>My Pets <b id="petCount"></b></button>
+        <button id="trophyBtn"><span>🏆</span>Trophies <b id="badgeCount"></b></button>
+        <button id="parentsBtn"><span>👨‍👩‍👧</span>Parents</button>
+        <button id="teacherBtn"><span>🍎</span>Teacher</button>
+      </div>
+      <button class="petstrip" id="petStrip" aria-label="Open my pets collection">
+        <span class="plabel">My Pets<small id="petStripSub">Tap to choose your companion</small></span>
+        <span class="petcircles" id="petCircles"></span>
+      </button>
+      <div id="studentAdArea"><button class="bigbtn ghost" id="rewardedAdBtn" style="display:none">Watch a short ad for bonus coins</button><p style="font-size:12px;margin:4px 0 0">Bonus coins only. Coins have no cash value.</p></div>
+      <p class="foot">Safe learning: no ads on children's game screens, no chat, no personal data. Progress stays on this device. <span id="portalNote"></span><br><button class="hintbtn" id="replayTut">▶ How to play</button></p>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="screen" id="scr-quiz">
+      <div class="qtop">
+        <button class="iconbtn" id="pauseBtn" aria-label="Pause">⏸</button>
+        <div class="qprog"><i id="qProgFill" style="width:0%"></i></div>
+        <div class="pill streakpill" title="Answer streak"><span>🔥</span><span id="quizStreak">0</span></div>
+        <div class="pill"><span class="coin">★</span><span id="quizCoins">0</span></div>
+      </div>
+      <div class="bossbar" id="bossBar">
+        <div class="bossface" id="bossFace">🐲</div>
+        <div class="bmain"><b id="bossName">Boss</b><div class="hpbar"><i id="bossHp" style="width:100%"></i></div></div>
+        <div class="hearts" id="bossHearts">❤️❤️❤️</div>
+      </div>
+      <div class="mascotline"><span class="mface" id="mascotFace" aria-hidden="true">🦉</span><div class="speech" id="mascotSay" aria-live="polite">You can do it, Explorer!</div></div>
+      <div class="qcard" id="qCard">
+        <span class="qtag" id="qTag">MATH</span>
+        <div class="qtext" id="qText"></div>
+        <p class="qsub" id="qSub"></p>
+        <div class="opts" id="qOpts"></div>
+        <div class="speakrow"><button class="speakbtn" id="speakBtn" aria-label="Read the question and answers aloud" aria-pressed="false">🔊 Read aloud</button></div>
+        <div class="feedback" id="qFeedback" aria-live="polite"></div>
+        <button class="bigbtn" id="nextBtn" style="display:none">Next ➜</button>
+        <div style="text-align:center"><button class="hintbtn" id="hintBtn">💡 Need a hint?</button></div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="screen" id="scr-results">
+      <div class="panel" style="text-align:center">
+        <div class="celebrate" id="resMascot">🦉🎉</div><h2 id="resTitle">Great work, Explorer!</h2>
+        <div class="stars" id="resStars"></div>
+        <div class="rewardline"><span class="coin big">★</span><span id="resCoins">+0 coins</span></div>
+        <p>You earn coins for every correct answer. Coins show your learning progress. Coins are not money.</p>
+        <div class="statgrid">
+          <div class="stat"><b id="resScore">0/0</b><span>CORRECT ANSWERS</span></div>
+          <div class="stat"><b id="resMastery">0%</b><span>MASTERY</span></div>
+        </div>
+        <p id="resBadge" style="color:#b26a00"></p>
+        <p id="resExtra" style="color:#7c3aed"></p>
+        <button class="bigbtn" id="resSpin" style="display:none;background:linear-gradient(140deg,#ffb300,#ff8a00);border-color:#9a5b00;box-shadow:0 4px 0 #9a5b00">🎡 Use Lucky Spin</button>
+        <button class="bigbtn gold portal-hide" id="shareBossBtn" style="display:none">📣 Share Boss Win Card</button>
+        <button class="bigbtn" id="resAgain">Play Again</button>
+        <button class="bigbtn ghost" id="resHome">Back to Map</button>
+      </div>
+    </section>
+
+    <!-- PARENTS -->
+    <section class="screen" id="scr-parents">
+      <div class="panel">
+        <h2>Parent Dashboard</h2>
+        <p>Progress on this device only. No chat and no personal data is collected.</p>
+        <p class="note">Ads appear only in the parent area and in the student area between sessions, and never on children's game screens.</p>
+        <div class="statgrid">
+          <div class="stat"><b id="pCoins">0</b><span>COINS</span></div>
+          <div class="stat"><b id="pStars">0</b><span>STARS</span></div>
+          <div class="stat"><b id="pAnswered">0</b><span>QUESTIONS ANSWERED</span></div>
+          <div class="stat"><b id="pAccuracy">—</b><span>ACCURACY</span></div>
+          <div class="stat"><b id="pLevel">1</b><span>EXPLORER LEVEL</span></div>
+          <div class="stat"><b id="pPets">1/8</b><span>PETS COLLECTED</span></div>
+          <div class="stat"><b id="pBoss">0</b><span>BOSSES DEFEATED</span></div>
+          <div class="stat"><b id="pSpins">0</b><span>LUCKY SPINS</span></div>
+        </div>
+        <h3 style="margin:14px 0 2px;color:#0d3b66">Mastery by subject</h3>
+        <div id="pMastery"></div>
+        <div class="note" id="pWeak"></div>
+        <button class="bigbtn blue" id="reportBtn">⬇ Download Progress Report</button>
+
+        <div class="truststrip"><span>🛡️ No Ads on Children's Screens</span><span>💬 No Chat</span><span>🔒 No Personal Data</span><span>👨‍👩‍👧 Parent Gate</span><span>📚 5 School Subjects</span></div>
+        <div class="whyrecommend">
+          <b>Why parents recommend Nexa Student Quest</b>
+          <ul>
+            <li>Little Explorers (ages 3–8) and Students (ages 9–18+) groups, with Math, English, Science, Geography and Logic questions matched to level</li>
+            <li>Adaptive difficulty, daily missions, streaks, pets and boss quizzes keep children motivated</li>
+            <li>Spaced Review Island repeats missed questions so learning sticks</li>
+            <li>Progress proof below, a downloadable report and a printable certificate</li>
+            <li>Completely safe for children: no ads on children's game screens, no chat, no personal data, parent-only support area</li>
+          </ul>
+        </div>
+        <div class="note" id="pProof"></div>
+        <h3 style="margin:18px 0 2px;color:#0d3b66">🏅 Achievement Certificate</h3>
+        <p style="margin:0">Print a certificate with your child's name, level, stars and badges.</p>
+        <label class="fl" for="certName">Child's name (stays on this device)</label>
+        <input type="text" id="certName" placeholder="e.g. Ahmed" maxlength="30" autocomplete="off"/>
+        <button class="bigbtn gold" id="certBtn">⬇ Download Certificate</button>
+        <button class="bigbtn ghost portal-hide" id="certShareBtn">📣 Share Certificate</button>
+        <h3 style="margin:18px 0 2px;color:#0d3b66">💚 Recommend to Other Parents</h3>
+        <p style="margin:0">Share your child's progress proof and recommend safe learning to family and friends.</p>
+        <a class="bigbtn wa portal-hide" id="recommendWa" target="_blank" rel="noopener" style="text-decoration:none;text-align:center">💬 Recommend on WhatsApp</a>
+        <button class="bigbtn ghost portal-hide" id="recommendCopy">📋 Copy Recommendation Message</button>
+        
+        <div id="supportPacks" class="portal-hide">
+          <h3 style="margin:20px 0 2px;color:#0d3b66">Support and Packs</h3>
+          <p style="margin:0">Nexa Student Quest is free to play and free to finish. Parents may choose an optional pack or support Nexa. All free learning content stays available without buying. Coins are earned by learning and are not money.</p>
+          <div id="parentPackButtons"></div>
+          <p style="font-size:12.5px">Parent contact only: Nexa Creative Studio on WhatsApp: +92 303 0058814</p>
+          <div id="sponsorBlock" style="display:none"><h3 style="margin:16px 0 2px;color:#0d3b66">Sponsored</h3><div id="sponsorList"></div></div>
+          <div id="affiliateBlock" style="display:none"><h3 style="margin:16px 0 2px;color:#0d3b66">Books and Stationery for Parents</h3><div id="affiliateList"></div></div>
+        </div>
+        <div class="adslot" id="parentBannerAd" aria-label="Advertisement"><div class="adlabel">Ad · For parents</div><div id="parentBannerSlot"></div></div>
+        <button class="bigbtn ghost" data-home>Back to Map</button>
+      </div>
+    </section>
+
+    <!-- TEACHER -->
+    <section class="screen" id="scr-teacher">
+      <div class="panel">
+        <h2>Teacher Mode</h2>
+        <p>Make a class assignment on this device. No student accounts, no personal data.</p>
+        <div class="truststrip"><span>🛡️ No Ads on Children's Screens</span><span>💬 No Chat</span><span>🔒 No Student Accounts</span><span>🖨️ Printable Worksheets</span></div>
+        <div class="whyrecommend">
+          <b>Why teachers recommend Nexa Student Quest</b>
+          <ul>
+            <li>Two groups: Little Explorers (ages 3–8) and Students (ages 9–18+), with Medium, High and Challenge question levels</li>
+            <li>Class assignments with a board code, plus printable worksheets with answer keys</li>
+            <li>Five subjects, adaptive difficulty and spaced review built in</li>
+            <li>Safe for classrooms: no ads on children's game screens, no chat, no personal data</li>
+          </ul>
+        </div>
+        <label class="fl" for="tSubject">Subject</label>
+        <select id="tSubject"></select>
+        <label class="fl" for="tAge">Age group</label>
+        <select id="tAge"><option value="0">Little Explorers (ages 3–8) · Starter</option><option value="1">Students (ages 9–18+) · Medium (ages 9–12)</option><option value="2">Students (ages 9–18+) · High (ages 13–18)</option><option value="3">Students (ages 9–18+) · Challenge (ages 18+)</option></select>
+        <label class="fl" for="tCount">Questions</label>
+        <select id="tCount"><option>5</option><option selected>10</option><option>15</option></select>
+        <label class="fl" for="tTeam">Team name for the local leaderboard (optional, stays on this device)</label>
+        <input type="text" id="tTeam" placeholder="e.g. Blue Team" maxlength="30" autocomplete="off"/>
+        <div class="note" id="tCode">Your class challenge code will appear here.</div>
+        <button class="bigbtn blue" id="tMake">Make Class Challenge Code</button>
+        <button class="bigbtn" id="tStart">Start Assignment</button>
+        <button class="bigbtn ghost" id="tSheet">⬇ Download Printable Worksheet</button>
+        <button class="bigbtn ghost" id="tPrintPack">🖨️ Print 10 Worksheets (One Subject)</button>
+        <h3 style="margin:18px 0 2px;color:#0d3b66">Class Answered Data (this device only)</h3>
+        <p style="margin:0">Finished class assignments are saved on this device. No login and no student accounts.</p>
+        <div id="tClassData"></div>
+        <button class="bigbtn ghost" id="tCsv">⬇ Export Class Data (CSV)</button>
+        <button class="bigbtn ghost" id="tClearData">Clear Class Data on This Device</button>
+        <h3 style="margin:18px 0 2px;color:#0d3b66">Local Leaderboard by Stars</h3>
+        <div id="tLeaderboard"></div>
+        <div id="teacherPacks" class="portal-hide">
+          <h3 style="margin:18px 0 2px;color:#0d3b66">School and Teacher Packs</h3>
+          <div id="teacherPackButtons"></div>
+        </div>
+        <button class="bigbtn ghost portal-hide" id="teacherRecommend">📋 Copy Teacher Recommendation</button>
+        <button class="bigbtn ghost" data-home>Back to Map</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- TUTORIAL -->
+<div class="overlay" id="tutOverlay" role="dialog" aria-label="How to play">
+  <div class="sheet">
+    <div class="tutarrow" id="tutArrow">⬇</div>
+    <h2 id="tutTitle"></h2><p id="tutText"></p>
+    <div class="tutdots" id="tutDots"></div>
+    <button class="bigbtn" id="tutNext">Next ➜</button>
+    <button class="hintbtn" id="tutSkip">Skip tutorial</button>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div class="overlay" id="pauseOverlay" role="dialog" aria-label="Paused">
+  <div class="sheet">
+    <div style="font-size:52px">⏸</div><h2>Paused</h2>
+    <p>Take a breath, Explorer. Your quest is waiting.</p>
+    <button class="bigbtn" id="resumeBtn">▶ Resume</button>
+    <button class="bigbtn ghost" id="quitBtn">Quit to Map</button>
+  </div>
+</div>
+
+<!-- PARENT GATE -->
+<div class="overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-label="Grown-ups only">
+  <div class="sheet">
+    <div style="font-size:48px" aria-hidden="true">🔒</div><h2>Grown-Ups Only</h2>
+    <p id="gateQ">This area is for parents and teachers.</p>
+    <div class="holdwrap">
+      <p style="margin:0 0 10px"><b>Step 1:</b> Press and hold this button for 3 seconds.</p>
+      <button class="holdbtn" id="gateHold" aria-label="Press and hold for 3 seconds">Hold for 3 seconds</button>
+      <div class="holdbar" aria-hidden="true"><i id="gateHoldFill"></i></div>
+    </div>
+    <div id="gateWordWrap" style="display:none">
+      <p id="gateWordQ"></p>
+      <input type="text" id="gateInput" placeholder="Type the word here" aria-label="Type the word shown" autocomplete="off" autocapitalize="none"/>
+      <button class="bigbtn blue" id="gateGo">Continue</button>
+    </div>
+    <p id="gateErr" style="color:#c62828;min-height:20px" aria-live="polite"></p>
+    <button class="hintbtn" id="gateCancel">Cancel</button>
+  </div>
+</div>
+
+
+<!-- LUCKY SPIN -->
+<div class="overlay" id="spinOverlay" role="dialog" aria-label="Lucky Spin">
+  <div class="sheet">
+    <h2>🎡 Lucky Spin</h2>
+    <p id="spinInfo">Spin the wheel and win bonus coins!</p>
+    <div class="wheelwrap"><div class="pointer">▼</div><div id="wheel"></div><div class="wheelhub"><span class="coin big">★</span></div></div>
+    <p id="spinResult" style="min-height:24px;color:#b26a00"></p>
+    <button class="bigbtn" id="spinGo" style="background:linear-gradient(140deg,#ffb300,#ff8a00);border-color:#9a5b00;box-shadow:0 4px 0 #9a5b00">Spin Now</button>
+    <button class="hintbtn" id="spinClose">Close</button>
+  </div>
+</div>
+
+<!-- PETS -->
+<div class="overlay" id="petsOverlay" role="dialog" aria-label="My Pets">
+  <div class="sheet">
+    <h2>🐾 My Pets</h2>
+    <p>Collect pets by learning, winning boss quizzes and keeping your streak. Tap an unlocked pet to make it your companion.</p>
+    <div class="petgrid" id="petGrid"></div>
+    <button class="bigbtn" id="petsClose">Done</button>
+  </div>
+</div>
+
+<!-- TROPHIES -->
+<div class="overlay" id="trophyOverlay" role="dialog" aria-label="Trophy Room">
+  <div class="sheet">
+    <h2>🏆 Trophy Room</h2>
+    <p id="trophyInfo">Earn badges on every island.</p>
+    <div class="badgegrid" id="badgeGrid"></div>
+    <button class="bigbtn" id="trophyClose">Done</button>
+  </div>
+</div>
+
+<!-- AGE / LEVEL SELECTION (shown at game start) -->
+<div class="overlay" id="ageOverlay" role="dialog" aria-label="Choose your group and level">
+  <div class="sheet">
+    <div class="celebrate" aria-hidden="true">🦉</div>
+    <h2>Who is playing?</h2>
+    <p>Choose your group. Questions will match your level. You can change this anytime in Settings ⚙️</p>
+    <div class="ageopts" id="ageOpts"></div>
+    <p style="font-size:12px">🛡️ Safe learning by Nexa Creative Studio — no ads on children's game screens, no chat, no personal data.</p>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div class="overlay" id="settingsOverlay" role="dialog" aria-label="Settings">
+  <div class="sheet">
+    <h2>⚙️ Settings</h2>
+    <p><b>Group &amp; Level</b> — all questions will match the level you choose.</p>
+    <div class="ageopts" id="settingsAgeOpts"></div>
+    <button class="bigbtn blue" id="settingsSound">🔊 Sound: On</button>
+    <button class="bigbtn ghost" id="settingsReadAloud">🗣️ Read Aloud: Off</button>
+    <button class="bigbtn ghost" id="settingsLargeText">🔠 Large Text: Off</button>
+    <button class="bigbtn ghost" id="settingsContrast">◐ High Contrast: Off</button>
+    <button class="bigbtn ghost" id="settingsPortal">🌐 Portal Mode: Off</button>
+    <p style="font-size:12px;margin:4px 0 0">Portal Mode is for game portals and classrooms: it hides support packs, recommendations, sharing and all external contact links. Changing it needs the grown-ups gate.</p>
+    <button class="bigbtn ghost" id="settingsTut">▶ How to Play</button>
+    <button class="bigbtn" id="settingsClose">Done</button>
+  </div>
+</div>
+<div class="overlay" id="adOverlay" role="dialog" aria-label="Advertisement">
+  <div class="sheet"><div class="adlabel">Ad</div><div id="adSlot"></div>
+  <button class="bigbtn ghost" id="adCloseBtn">Close</button></div>
+</div>
+<div class="overlay" id="momentOverlay" role="dialog" aria-modal="true" aria-label="Celebration">
+  <div class="sheet momentsheet">
+    <div class="momentemoji" id="momentEmoji" aria-hidden="true">🏆</div>
+    <h2 id="momentTitle">Great work!</h2>
+    <p id="momentText"></p>
+    <button class="bigbtn gold portal-hide" id="momentShare">📣 Share This Moment</button>
+    <button class="bigbtn" id="momentClose">Continue ▶</button>
+  </div>
+</div>
+<div id="printPack" aria-hidden="true"></div>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ---------- advertising config (single place; ads OFF by default) ----------
+   Fill in ONE kids-safe network's official SDK URL (pinned exact version),
+   its app/ad-unit IDs, then set enabled:true. Until then no SDK is loaded,
+   no ad request is made, and the game works exactly as before.
+   Never put a child's name, age, progress or device ID in any ad request. */
+const AD_CONFIG = {
+  provider: "KIDS_SAFE_NETWORK",
+  appId: "REPLACE_ME",
+  bannerUnitId: "REPLACE_ME",
+  interstitialUnitId: "REPLACE_ME",
+  rewardedUnitId: "REPLACE_ME",
+  sdkUrl: "",            /* official SDK host only, pinned to sdkVersion */
+  sdkVersion: "",        /* exact version, e.g. "1.2.3" */
+  enabled: false,
+  nonPersonalised: true,
+  childDirected: true,
+  rewardedBonusCoins: 20
+};
+const SPONSORS = [];        /* parent area only: {title, url} educational products */
+const AFFILIATE_LINKS = []; /* parent area only: {title, url} books / stationery */
+const EARNING_LINKS = {     /* placeholder config URLs only; empty = "coming soon", parent/teacher area only */
+  familyPackUrl: "",          /* Family Pack (ad-free) — optional, never blocks free play */
+  schoolPackUrl: "",          /* School Pack — parent/teacher area only */
+  schoolLicenceUrl: "",       /* older name for the School Pack link */
+  worksheetPackUrl: "",       /* Printable Worksheets Pack — parent/teacher area only */
+  whiteLabelUrl: "",          /* White-Label Pack enquiry — parent/teacher area only */
+  supportUrl: "",             /* Support Nexa (pay what you want) — parent area only */
+  donationUrl: ""             /* older name for the support link */
+};
+const WHITE_LABEL = {         /* school / tuition-centre branding; off by default */
+  enabled: false,
+  orgName: "",                /* e.g. "Sunrise Tuition Centre" */
+  logoText: "",               /* short text shown instead of the game title */
+  primaryColor: "",           /* e.g. "#0d3b66" */
+  accentColor: ""             /* e.g. "#ffc21c" */
+};
+var PORTAL = new URLSearchParams(location.search).get("portal")==="1";
+var $=function(id){return document.getElementById(id)};
+function rnd(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[rnd(a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+
+/* ---------- state ---------- */
+var store={mem:null,
+ get:function(){try{return localStorage.getItem("nexaStudentQuest")}catch(e){return this.mem}},
+ set:function(v){this.mem=v;try{localStorage.setItem("nexaStudentQuest",v)}catch(e){}}};
+var S;
+function freshState(){return{age:1,coins:0,stars:0,sound:true,tutorialSeen:false,placementDone:false,
+ mastery:{},diff:{},rounds:{},answered:0,correct:0,badges:[],review:[],dailyDone:"",streak:0,lastPlay:"",
+ spinTickets:0,lastSpin:"",totalSpins:0,bossWins:0,bossPlays:0,pet:"pip",petsSeen:["pip"],recent:[],ageChosen:false,portalMode:false,adBonusDate:"",
+ group:"",readAloud:null,largeText:false,highContrast:false,classLog:[],leaderboard:[],challengeCode:"",teamName:""}}
+try{S=JSON.parse(store.get()||"null")||freshState()}catch(e){S=freshState()}
+(function(){var d=freshState();for(var k in d){if(S[k]===undefined)S[k]=d[k]}})();
+function save(){store.set(JSON.stringify(S))}
+
+/* Two groups on the first screen. Existing question banks keep their
+   saved index (0-3): 0 = Little Explorers, 1-3 = Students levels. */
+var GROUPS=[
+ {id:"little",name:"Little Explorers",ages:"ages 3–8",emoji:"🌱",desc:"First numbers, letters and easy fun"},
+ {id:"student",name:"Students",ages:"ages 9–18+",emoji:"🚀",desc:"School subjects with a growing challenge"}];
+var AGES=[
+ {group:"little",label:"3–8",level:"Starter",sub:"Easy",emoji:"🌱",desc:"Little Explorers · first numbers, letters and easy fun"},
+ {group:"student",label:"9–12",level:"Medium",sub:"Medium",emoji:"🚀",desc:"Students · school subjects with a growing challenge"},
+ {group:"student",label:"13–18",level:"High",sub:"High",emoji:"🎓",desc:"Students · advanced questions for sharp minds"},
+ {group:"student",label:"18+",level:"Challenge",sub:"Difficult",emoji:"🏆",desc:"Students · the toughest quest level"}];
+function groupOfAge(i){return AGES[i==null?S.age:i].group}
+function groupName(i){return groupOfAge(i)==="little"?"Little Explorers (ages 3–8)":"Students (ages 9–18+)"}
+function ageLevelText(i){var a=AGES[i==null?S.age:i];return groupName(i)+" · "+a.level+" Level"}
+function ageDetailText(i){var a=AGES[i==null?S.age:i];return ageLevelText(i)+" (ages "+a.label+")"}
+var SUBJECTS=[
+ {id:"math",name:"Math Island",short:"Math",desc:"Numbers, sums and smart counting",color:"linear-gradient(140deg,#ff8a3d,#ff5d5d)",bar:"#ff8a3d",
+  art:'<svg viewBox="0 0 100 100"><rect x="22" y="10" width="56" height="80" rx="10" fill="#fff"/><rect x="30" y="18" width="40" height="18" rx="4" fill="#bfe9ff"/><g fill="#ff8a3d"><circle cx="36" cy="48" r="5"/><circle cx="50" cy="48" r="5"/><circle cx="64" cy="48" r="5"/><circle cx="36" cy="63" r="5"/><circle cx="50" cy="63" r="5"/><circle cx="64" cy="63" r="5"/></g><rect x="30" y="74" width="40" height="9" rx="4" fill="#22b573"/></svg>'},
+ {id:"english",name:"English Island",short:"English",desc:"Words, spelling and reading",color:"linear-gradient(140deg,#1e88e5,#7c5cff)",bar:"#1e88e5",
+  art:'<svg viewBox="0 0 100 100"><path d="M50 24C40 14 22 12 12 16v62c10-4 28-2 38 8 10-10 28-12 38-8V16c-10-4-28-2-38 8z" fill="#fff"/><path d="M50 24v62" stroke="#b9d9ef" stroke-width="4"/><g stroke="#7c5cff" stroke-width="4" stroke-linecap="round"><path d="M20 30h20M20 42h20M20 54h14M60 30h20M60 42h20M60 54h14"/></g></svg>'},
+ {id:"science",name:"Science Island",short:"Science",desc:"Animals, space and experiments",color:"linear-gradient(140deg,#12b76a,#0ea5a4)",bar:"#12b76a",
+  art:'<svg viewBox="0 0 100 100"><path d="M42 8h16M46 8v26L26 78a8 8 0 0 0 7 12h34a8 8 0 0 0 7-12L54 34V8" fill="#fff"/><path d="M34 58h32l8 20a8 8 0 0 1-7 12H33a8 8 0 0 1-7-12z" fill="#8ee63a"/><circle cx="44" cy="72" r="5" fill="#fff"/><circle cx="58" cy="80" r="4" fill="#fff"/></svg>'},
+ {id:"geography",name:"Geography Island",short:"Geography",desc:"Countries, maps and our world",color:"linear-gradient(140deg,#0ea5e9,#2563eb)",bar:"#0ea5e9",
+  art:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#bfe9ff"/><path d="M22 38c10-8 24-2 22 8-2 8-16 8-20 2-3-4-5-7-2-10zM56 26c12-4 24 4 22 14-2 8-16 8-20 0-3-6-7-11-2-14zM38 62c10-4 22 2 20 12-2 9-18 10-22 2-3-6-3-11 2-14z" fill="#22b573"/></svg>'},
+ {id:"logic",name:"Logic Island",short:"Logic",desc:"Patterns, puzzles and brain power",color:"linear-gradient(140deg,#a855f7,#ec4899)",bar:"#a855f7",
+  art:'<svg viewBox="0 0 100 100"><path d="M34 14h32v18a10 10 0 1 0 12 0h8v32H68a10 10 0 1 0 0 12v10H34V68a10 10 0 1 1-12 0H14V34h8a10 10 0 1 0 12 0z" fill="#fff" transform="scale(.92) translate(4 2)"/></svg>'}
+];
+var BADGES=[
+ {id:"first",icon:"🌱",name:"First Steps"},{id:"math",icon:"🧮",name:"Math Star"},{id:"english",icon:"📖",name:"Bookworm"},
+ {id:"science",icon:"🔬",name:"Scientist"},{id:"geography",icon:"🌍",name:"Explorer"},{id:"logic",icon:"🧩",name:"Logic Master"},
+ {id:"perfect",icon:"🏆",name:"Perfect Round"},{id:"coins",icon:"🪙",name:"Coin Collector"},{id:"daily",icon:"🎯",name:"Daily Hero"},{id:"review",icon:"🔁",name:"Review Champ"},
+ {id:"boss",icon:"🐲",name:"Boss Slayer"},{id:"spin",icon:"🎡",name:"Lucky Spinner"},{id:"streak3",icon:"🔥",name:"3-Day Streak"},{id:"petfriend",icon:"🐾",name:"Pet Friend"}];
+
+/* ---------- collectible pets ---------- */
+var PETS=[
+ {id:"pip",icon:"🐣",name:"Pip the Chick",how:"Your first friend",test:function(){return true}},
+ {id:"coco",icon:"🐱",name:"Coco the Cat",how:"Answer 25 questions",test:function(){return S.answered>=25}},
+ {id:"sunny",icon:"🐶",name:"Sunny the Pup",how:"Earn 10 stars",test:function(){return S.stars>=10}},
+ {id:"milo",icon:"🐵",name:"Milo the Monkey",how:"Collect 300 coins",test:function(){return S.coins>=300}},
+ {id:"luna",icon:"🦉",name:"Luna the Owl",how:"Reach 70% mastery on any island",test:function(){return SUBJECTS.some(function(x){return masteryOf(x.id)>=70&&(S.mastery[x.id]||{}).attempts>=8})}},
+ {id:"splash",icon:"🐢",name:"Splash the Turtle",how:"Keep a 3-day streak",test:function(){return S.streak>=3}},
+ {id:"blaze",icon:"🦊",name:"Blaze the Fox",how:"Defeat a Boss Quiz",test:function(){return S.bossWins>=1}},
+ {id:"nova",icon:"🐲",name:"Nova the Dragon",how:"Reach Explorer Level 8",test:function(){return explorerLevel().level>=8}}];
+function petById(id){return PETS.filter(function(x){return x.id===id})[0]||PETS[0]}
+function unlockedPets(){return PETS.filter(function(x){return x.test()})}
+function checkPets(announce){var fresh=[];
+ PETS.forEach(function(x){if(x.test()&&S.petsSeen.indexOf(x.id)<0){S.petsSeen.push(x.id);fresh.push(x)}});
+ if(fresh.length&&announce){toast("New pet collected: "+fresh.map(function(x){return x.icon+" "+x.name}).join(", "));sndPet()}
+ if(unlockedPets().length>=3)awardBadge("petfriend");
+ return fresh}
+
+/* ---------- explorer level progression ---------- */
+function explorerXP(){return S.correct*10+S.stars*15+S.bossWins*120+S.badges.length*25}
+function explorerLevel(){var xp=explorerXP(),level=1,need=100,acc=0;
+ while(xp>=acc+need&&level<20){acc+=need;level++;need=100+(level-1)*60}
+ return{level:level,xp:xp,into:xp-acc,need:need,pct:Math.min(100,Math.round((xp-acc)/need*100))}}
+
+/* ---------- question banks: [question, correct, wrong1, wrong2, wrong3, why] by age band ---------- */
+var BANK={
+english:[
+ [["Which letter comes after B?","C","A","D","E","A, B, C — C comes after B."],
+  ["Which word starts with the letter S?","Sun","Cat","Dog","Fish","Sun starts with S."],
+  ["Choose the correct spelling:","Apple","Apel","Appel","Aple","Apple is spelled A-P-P-L-E."],
+  ["What is the opposite of BIG?","Small","Tall","Fast","Happy","Small is the opposite of big."],
+  ["Which one is a colour?","Red","Table","Run","Sing","Red is a colour."],
+  ["The cat ___ on the mat.","sits","sit","sitting to","sitted","We say: The cat sits."],
+  ["Which word rhymes with CAT?","Hat","Dog","Sun","Cup","Cat and hat rhyme."],
+  ["How many letters are in the word DOG?","3","2","4","5","D-O-G has 3 letters."]],
+ [["What is the plural of CHILD?","Children","Childs","Childes","Childrens","One child, many children."],
+  ["Which word means the same as HAPPY?","Glad","Sad","Angry","Tired","Glad means happy."],
+  ["Choose the correct sentence:","She goes to school.","She go to school.","She going school.","Her goes school.","With she, we say goes."],
+  ["Which is a verb (action word)?","Jump","Table","Blue","Quickly","Jump is an action."],
+  ["The opposite of BRAVE is:","Afraid","Strong","Kind","Fast","Afraid is the opposite of brave."],
+  ["Which word is spelled correctly?","Because","Becaus","Becuase","Beacuse","B-E-C-A-U-S-E."],
+  ["'The sun smiled at us.' This is an example of:","Personification","A rhyme","A question","A list","The sun is given a human action."],
+  ["Which punctuation ends a question?","?",".","!",",","Questions end with ?."]],
+ [["Which word is a synonym of RAPID?","Fast","Slow","Quiet","Heavy","Rapid means fast."],
+  ["Choose the correct form: 'Neither of the boys ___ present.'","was","were","are","be","Neither takes a singular verb: was."],
+  ["What is an adjective?","A describing word","An action word","A naming word","A joining word","Adjectives describe nouns."],
+  ["The prefix 'un-' in UNHAPPY means:","Not","Very","Again","Before","Unhappy means not happy."],
+  ["Which sentence uses the past tense correctly?","We visited the museum yesterday.","We visit the museum yesterday.","We visits the museum yesterday.","We visiting museum yesterday.","Visited is the past tense."],
+  ["A group of words that makes complete sense is a:","Sentence","Letter","Syllable","Vowel","A sentence makes complete sense."],
+  ["Which is the correct spelling?","Necessary","Neccessary","Necesary","Necessery","N-E-C-E-S-S-A-R-Y."],
+  ["'Break the ice' means:","Start a friendly conversation","Freeze water","Break a window","Feel cold","It means to start talking comfortably."]],
+ [["Which word best completes: 'Her argument was ___ and convincing.'","coherent","fragile","scarce","vague","Coherent means clear and logical."],
+  ["Identify the figure of speech: 'Time is a thief.'","Metaphor","Simile","Alliteration","Hyperbole","Time is compared directly — a metaphor."],
+  ["Choose the correct sentence:","The committee has reached its decision.","The committee have reach its decision.","The committee has reach their decision.","The committee reaching its decision.","Committee as one unit takes has."],
+  ["An antonym of TRANSPARENT is:","Opaque","Clear","Bright","Fragile","Opaque means not see-through."],
+  ["In 'She quickly finished her work', 'quickly' is an:","Adverb","Adjective","Noun","Pronoun","Quickly describes how she finished."],
+  ["Which is written in passive voice?","The letter was written by Ali.","Ali wrote the letter.","Ali writes letters.","Write the letter, Ali.","The subject receives the action."],
+  ["The word 'benevolent' most nearly means:","Kind and generous","Strict","Wealthy","Clever","Benevolent means kind-hearted."],
+  ["Which sentence is punctuated correctly?","It's a beautiful day, isn't it?","Its a beautiful day isn't it.","It's a beautiful day isn't it","Its' a beautiful day, isn't it?","It's = it is, with a question tag."]]
+],
+science:[
+ [["Which animal says 'moo'?","Cow","Cat","Dog","Duck","A cow says moo."],
+  ["What do plants need to grow?","Sunlight and water","Toys","Shoes","Music","Plants need sunlight and water."],
+  ["Which one can fly?","Bird","Fish","Frog","Snake","Birds can fly."],
+  ["The sun gives us:","Light and heat","Rain","Snow","Wind","The sun gives light and heat."],
+  ["How many legs does a spider have?","8","6","4","10","Spiders have 8 legs."],
+  ["Which sense do we use to hear?","Ears","Eyes","Nose","Tongue","We hear with our ears."],
+  ["Ice is frozen:","Water","Milk","Juice","Oil","Ice is frozen water."],
+  ["A baby frog is called a:","Tadpole","Puppy","Kitten","Chick","A baby frog is a tadpole."]],
+ [["Which planet is known as the Red Planet?","Mars","Venus","Jupiter","Saturn","Mars looks red because of rusty dust."],
+  ["What gas do plants take in from the air?","Carbon dioxide","Oxygen","Helium","Smoke","Plants take in carbon dioxide."],
+  ["Which force pulls objects to the ground?","Gravity","Magnetism","Friction","Electricity","Gravity pulls things down."],
+  ["In the seven-continent model, how many continents are there?","7","5","6","8","The seven-continent model counts 7 continents."],
+  ["Which part of the plant makes food?","Leaf","Root","Stem","Flower","Leaves make food using sunlight."],
+  ["At sea level, water boils at:","100°C","50°C","0°C","80°C","At sea level, water boils at 100°C."],
+  ["Which animal is a mammal?","Dolphin","Shark","Octopus","Penguin","Dolphins are mammals — they breathe air."],
+  ["The Moon shines because it:","Reflects sunlight","Makes its own light","Is on fire","Is a star","Moonlight is reflected sunlight."]],
+ [["What is the chemical symbol for water?","H₂O","CO₂","O₂","NaCl","Water is H₂O — two hydrogen, one oxygen."],
+  ["Which organ pumps blood around the body?","Heart","Liver","Lung","Kidney","The heart pumps blood."],
+  ["Photosynthesis produces which gas?","Oxygen","Carbon dioxide","Nitrogen","Hydrogen","Plants release oxygen."],
+  ["Which is the largest planet in our solar system?","Jupiter","Saturn","Neptune","Earth","Jupiter is the largest planet."],
+  ["Electric current is measured in:","Amperes","Volts","Watts","Ohms","Current is measured in amperes (amps)."],
+  ["Which state of matter has a fixed shape and volume?","Solid","Liquid","Gas","Plasma","Solids keep their shape."],
+  ["DNA is found mainly in which part of the cell?","Nucleus","Cell wall","Cytoplasm","Membrane","DNA sits in the nucleus."],
+  ["What causes the seasons on Earth?","Earth's tilted axis","Distance from the Sun","The Moon","Ocean currents","The tilt of Earth's axis causes seasons."]],
+ [["Which particle has a negative charge?","Electron","Proton","Neutron","Nucleus","Electrons are negatively charged."],
+  ["The powerhouse of the cell is the:","Mitochondrion","Ribosome","Golgi body","Vacuole","Mitochondria release energy."],
+  ["Which law states F = ma?","Newton's second law","Newton's first law","Ohm's law","Boyle's law","Force = mass × acceleration."],
+  ["pH 7 means a solution is:","Neutral","Acidic","Alkaline","Concentrated","pH 7 is neutral, like pure water."],
+  ["Which blood cells carry oxygen?","Red blood cells","White blood cells","Platelets","Plasma cells","Red blood cells carry oxygen."],
+  ["The speed of light in vacuum is about:","300,000 km/s","150,000 km/s","30,000 km/s","3,000 km/s","Light travels ~300,000 km per second."],
+  ["Which process releases energy from glucose in cells?","Respiration","Photosynthesis","Evaporation","Condensation","Respiration releases energy from glucose."],
+  ["An element with atomic number 6 is:","Carbon","Oxygen","Nitrogen","Boron","Carbon has 6 protons."]]
+],
+geography:[
+ [["Where do elephants live?","On land","In the sea","In the sky","Only on ice","Elephants live on land."],
+  ["We live on planet:","Earth","Mars","Moon","Sun","Our planet is Earth."],
+  ["Which one is water?","River","Mountain","Desert","Forest","A river is flowing water."],
+  ["A map helps us to:","Find places","Cook food","Sing songs","Count stars","Maps help us find places."],
+  ["Which is very cold?","Snow","Sand","Fire","Sun","Snow is very cold."],
+  ["The sun rises in the:","East","West","North","South","The sun rises in the east."],
+  ["Which vehicle travels on water?","Boat","Bus","Train","Bicycle","Boats travel on water."],
+  ["A very tall hill is called a:","Mountain","Pond","Road","Bridge","A tall hill is a mountain."]],
+ [["What is the capital of Pakistan?","Islamabad","Karachi","Lahore","Multan","Islamabad is Pakistan's capital."],
+  ["Which is the largest ocean on Earth?","Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean","The Pacific is the largest ocean."],
+  ["The longest river in the world is the:","Nile","Amazon","Indus","Thames","The Nile is generally considered longest."],
+  ["Which continent is Egypt in?","Africa","Asia","Europe","South America","Egypt is in Africa."],
+  ["Mount Everest is part of which mountain range?","Himalayas","Alps","Andes","Atlas","Everest is in the Himalayas."],
+  ["Which country is home to kangaroos?","Australia","Canada","Brazil","Kenya","Kangaroos live in Australia."],
+  ["A desert is a place with very little:","Rain","Sand","Sun","Wind","Deserts get very little rain."],
+  ["Which line divides Earth into north and south halves?","Equator","Prime Meridian","Tropic of Cancer","Axis","The Equator divides Earth in half."]],
+ [["What is the capital of Japan?","Tokyo","Kyoto","Osaka","Seoul","Tokyo is Japan's capital."],
+  ["Which is the smallest continent?","Australia","Europe","Africa","Antarctica","Australia is the smallest continent."],
+  ["The Sahara is the world's largest hot:","Desert","Forest","Island","Lake","The Sahara is a huge hot desert."],
+  ["Which river flows through London?","Thames","Seine","Danube","Rhine","The Thames flows through London."],
+  ["Istanbul is a city in which country?","Türkiye","Greece","Egypt","Iran","Istanbul is in Türkiye."],
+  ["Which ocean borders Pakistan?","Indian Ocean","Pacific Ocean","Atlantic Ocean","Arctic Ocean","Pakistan's coast is on the Arabian Sea, part of the Indian Ocean."],
+  ["Lines of latitude measure distance from the:","Equator","Prime Meridian","North Pole","Tropic of Capricorn","Latitude is measured from the Equator."],
+  ["Which country has the largest population?","India","China","USA","Indonesia","India now has the largest population."]],
+ [["What is the capital of Canada?","Ottawa","Toronto","Vancouver","Montreal","Ottawa is Canada's capital."],
+  ["Which strait separates Spain and Morocco?","Strait of Gibraltar","Bering Strait","Malacca Strait","English Channel","Gibraltar separates Spain and Morocco."],
+  ["The Atacama, one of the driest places on Earth, is in:","Chile","Peru","Bolivia","Argentina","The Atacama Desert is in Chile."],
+  ["Which country is both a country and a continent?","Australia","Brazil","Russia","Greenland","Australia is both."],
+  ["Lake Baikal, the deepest lake, is in:","Russia","Canada","China","Kazakhstan","Lake Baikal is in Siberia, Russia."],
+  ["Which African country was formerly called Abyssinia?","Ethiopia","Sudan","Eritrea","Somalia","Ethiopia was called Abyssinia."],
+  ["The Prime Meridian passes through which city?","London","Paris","New York","Cairo","It passes through Greenwich, London."],
+  ["Which is the longest mountain range on land?","Andes","Himalayas","Rockies","Great Dividing Range","The Andes stretch along South America."]]
+],
+logic:[
+ [["🍎 🍌 🍎 🍌 — what comes next?","🍎","🍌","🍇","🍓","The pattern repeats: apple, banana, apple…"],
+  ["Which one does not belong?","Car","Cat","Dog","Fish","A car is not an animal."],
+  ["2, 4, 6, 8 — what comes next?","10","9","12","7","Count up in twos: 8, 10."],
+  ["Which shape has 3 sides?","Triangle","Square","Circle","Rectangle","A triangle has 3 sides."],
+  ["If today is Monday, tomorrow is:","Tuesday","Sunday","Friday","Wednesday","After Monday comes Tuesday."],
+  ["Which is the biggest?","Elephant","Mouse","Ant","Cat","An elephant is the biggest."],
+  ["🔴 🔵 🔴 🔵 🔴 — next is:","🔵","🔴","🟢","🟡","Red, blue, red, blue…"],
+  ["Sam has 3 apples and gets 2 more. Now he has:","5","4","6","3","3 + 2 = 5."]],
+ [["3, 6, 9, 12 — next number?","15","14","16","13","Add 3 each time."],
+  ["Which word does not belong?","Chair","Apple","Banana","Orange","A chair is not a fruit."],
+  ["If a train travels 60 km in 1 hour, in 3 hours it travels:","180 km","120 km","90 km","200 km","60 × 3 = 180 km."],
+  ["A clock shows 3:00. In 2 hours it will show:","5:00","4:00","6:00","2:00","3 + 2 = 5 o'clock."],
+  ["Which number is odd?","17","12","20","8","17 cannot be split into two equal whole parts."],
+  ["Book is to read as fork is to:","Eat","Drink","Write","Sleep","You read a book and eat with a fork."],
+  ["5 boxes hold 4 pencils each. Total pencils:","20","9","25","16","5 × 4 = 20."],
+  ["Which comes next: A, C, E, G, ?","I","H","J","K","Skip one letter each time."]],
+ [["2, 6, 12, 20, 30 — next?","42","40","36","44","Differences grow: +4,+6,+8,+10,+12."],
+  ["If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are:","Lazzies","Not Lazzies","Razzies only","Unknown","Bloops sit inside both groups."],
+  ["A farmer has 17 sheep. All but 9 run away. How many are left?","9","8","17","0","'All but 9' means 9 remain."],
+  ["Which number completes: 8 → 64, 7 → 49, 6 → ?","36","42","30","48","Each number is squared: 6² = 36."],
+  ["Tom is taller than Sam. Sam is taller than Ben. Who is shortest?","Ben","Tom","Sam","Cannot tell","Tom > Sam > Ben, so Ben is shortest."],
+  ["What is half of a quarter of 80?","10","20","40","5","A quarter of 80 is 20; half is 10."],
+  ["Which letter is next: Z, X, V, T, ?","R","S","Q","P","Go back two letters each time."],
+  ["A book costs Rs 240 after a 20% discount. Original price?","Rs 300","Rs 288","Rs 260","Rs 320","240 is 80% of 300."]],
+ [["1, 1, 2, 3, 5, 8 — next number?","13","11","10","12","Fibonacci: add the last two numbers."],
+  ["If 5 machines make 5 toys in 5 minutes, 100 machines make 100 toys in:","5 minutes","100 minutes","50 minutes","20 minutes","Each machine makes 1 toy in 5 minutes."],
+  ["Which is the missing number: 3, 9, 27, 81, ?","243","162","108","324","Multiply by 3 each time."],
+  ["A bat and ball cost Rs 110. The bat costs Rs 100 more than the ball. The ball costs:","Rs 5","Rs 10","Rs 15","Rs 1","Ball 5 + bat 105 = 110."],
+  ["In a race you pass the person in 2nd place. You are now in:","2nd place","1st place","3rd place","Last place","You take their place: 2nd."],
+  ["Which number does not belong: 2, 3, 5, 7, 9, 11?","9","2","7","11","9 is not a prime number."],
+  ["If yesterday was two days after Monday, today is:","Thursday","Wednesday","Friday","Tuesday","Two days after Monday is Wednesday; today is Thursday."],
+  ["A square has area 49 cm². Its perimeter is:","28 cm","14 cm","21 cm","35 cm","Side is 7 cm; 4 × 7 = 28 cm."]]
+]};
+
+
+/* ---------- extra questions: 6 per subject per level (14 per level with BANK) ---------- */
+var EXTRA={
+english:[
+ [["What is the opposite of HOT?","Cold","Warm","Sunny","Dry","Cold is the opposite of hot."],
+  ["Which letter comes after M?","N","L","O","P","K, L, M, N — N comes after M."],
+  ["Which word means more than one dog?","Dogs","Dog","Doggy","Puppy","Add s: one dog, two dogs."],
+  ["Which word starts with the letter T?","Tree","Apple","Ball","Cat","Tree starts with T."],
+  ["Which word rhymes with SUN?","Fun","Moon","Star","Rain","Sun and fun rhyme."],
+  ["What is the first letter of BALL?","B","A","L","D","Ball starts with B."]],
+ [["What is the past tense of GO?","Went","Goed","Goes","Going","Yesterday we went."],
+  ["Which word is a noun (naming word)?","City","Run","Happy","Quickly","A city is a place — a noun."],
+  ["Which word means the same as BIG?","Large","Small","Thin","Short","Large means big."],
+  ["'It is raining.' The short form is:","It's raining","Its raining","It raining","Its' raining","It's is short for it is."],
+  ["In 'the red ball', which word is the adjective?","Red","Ball","The","None","Red describes the ball."],
+  ["Which question word asks about a place?","Where","When","Who","Why","Where asks about a place."]],
+ [["In 'She sang beautifully', 'beautifully' is an:","Adverb","Adjective","Noun","Verb","It tells how she sang."],
+  ["A synonym of ANCIENT is:","Very old","Brand new","Broken","Famous","Ancient means very old."],
+  ["Choose the correct sentence:","Ali is taller than Sara.","Ali is more taller than Sara.","Ali is tallest than Sara.","Ali is tall than Sara.","Use taller than to compare two."],
+  ["The root 'tele' in telephone and television means:","Far","Sound","Light","Small","Tele means far — sound and pictures from far away."],
+  ["A pronoun is a word that:","Replaces a noun","Describes a verb","Joins sentences","Shows action","He, she and it replace nouns."],
+  ["Complete: '___ going home now.'","They're","Their","There","Theirs","They're is short for they are."]],
+ [["'Concise' most nearly means:","Brief and clear","Long and detailed","Confusing","Polite","Concise writing is short and clear."],
+  ["Choose the correct sentence about a list:","The list of items is on the desk.","The list of items are on the desk.","The list of items be on the desk.","The list of items were on the desk.","The subject is list (singular), so is."],
+  ["Which word is a subordinating conjunction?","Although","And","But","Or","Although joins a dependent clause."],
+  ["The root 'chron' in chronology relates to:","Time","Earth","Water","Life","Chron means time."],
+  ["A formal synonym of START is:","Commence","Kick off","Jump in","Fire up","Commence is the formal word."],
+  ["'The wind whispered through the trees' is an example of:","Personification","Simile","Alliteration","Irony","The wind is given a human action."]]
+],
+science:[
+ [["A baby dog is called a:","Puppy","Kitten","Calf","Cub","A baby dog is a puppy."],
+  ["Which part of a plant grows under the ground?","Roots","Leaves","Flower","Fruit","Roots grow under the ground."],
+  ["Which one is solid?","Ice","Water","Steam","Juice","Ice is solid water."],
+  ["We taste food with our:","Tongue","Nose","Ears","Eyes","We taste with our tongue."],
+  ["Which animal has wings?","Butterfly","Frog","Fish","Snail","A butterfly has wings."],
+  ["At night we can often see the:","Moon","Rainbow","Sun","Clouds only","The Moon shines at night."]],
+ [["Earth travels around the:","Sun","Moon","Mars","North Star","Earth orbits the Sun once a year."],
+  ["When water turns into vapour, it is called:","Evaporation","Freezing","Melting","Condensation","Evaporation turns liquid into vapour."],
+  ["A habitat is:","Where a plant or animal lives","A type of food","A baby animal","A kind of rock","A habitat is a living place."],
+  ["A magnet will attract:","An iron nail","A wooden ruler","A plastic cup","A rubber","Magnets attract iron and steel."],
+  ["In a food chain, plants are called:","Producers","Predators","Prey","Decomposers","Plants produce their own food."],
+  ["We measure temperature with a:","Thermometer","Ruler","Scale","Clock","A thermometer measures temperature."]],
+ [["The basic unit of life is the:","Cell","Atom","Organ","Tissue","All living things are made of cells."],
+  ["Which force slows down moving objects that rub together?","Friction","Gravity","Magnetism","Thrust","Friction acts against movement."],
+  ["Which energy source is renewable?","Solar power","Coal","Oil","Natural gas","Sunlight never runs out."],
+  ["In an electric circuit, a switch is used to:","Open or close the circuit","Make electricity","Store energy","Measure current","A switch controls the flow."],
+  ["Igneous rock forms when:","Lava or magma cools","Sand is pressed together","Plants decay","Water freezes","Cooled lava becomes igneous rock."],
+  ["Which gas do humans need to breathe in?","Oxygen","Carbon dioxide","Helium","Nitrogen only","We breathe in oxygen."]],
+ [["The nucleus of an atom contains:","Protons and neutrons","Electrons only","Protons only","Neutrons only","Protons and neutrons sit in the nucleus."],
+  ["Newton's third law says every action has:","An equal and opposite reaction","A bigger reaction","No reaction","A delayed reaction","Action and reaction are equal and opposite."],
+  ["DNA has the shape of a:","Double helix","Single straight line","Circle","Cube","DNA twists like a ladder — a double helix."],
+  ["Rusting of iron is an example of:","Oxidation","Evaporation","Dissolving","Melting","Iron reacts with oxygen and water."],
+  ["Frequency of a wave is measured in:","Hertz","Metres","Seconds","Joules","Frequency is measured in hertz (Hz)."],
+  ["Biodiversity means:","The variety of living things","The number of rocks","How hot a place is","The depth of an ocean","More species means more biodiversity."]]
+],
+geography:[
+ [["A beach is land beside the:","Sea","Mountain","Desert","Forest","Beaches are beside the sea."],
+  ["Which colours are on the flag of Pakistan?","Green and white","Red and blue","Yellow and black","Orange and purple","Pakistan's flag is green and white."],
+  ["The opposite direction of north is:","South","East","West","Up","North and south are opposites."],
+  ["An island is land:","Surrounded by water","Covered in snow","With no trees","Under the sea","Water surrounds an island."],
+  ["A desert is usually:","Hot and dry","Cold and wet","Full of rivers","Covered in ice","Deserts are hot and dry."],
+  ["On a map, blue usually shows:","Water","Mountains","Roads","Cities","Blue stands for water on maps."]],
+ [["What is the capital of France?","Paris","London","Rome","Berlin","Paris is the capital of France."],
+  ["Which is the largest continent?","Asia","Africa","Europe","North America","Asia is the largest continent."],
+  ["Places near the Equator are usually:","Hot","Freezing","Very windy","Dark","The Equator gets strong sunlight."],
+  ["On a compass, the letter N stands for:","North","Night","Near","New","N means north."],
+  ["The pyramids of Giza are in:","Egypt","Mexico","China","Italy","The pyramids are in Egypt."],
+  ["Which ocean lies between America and Europe?","Atlantic Ocean","Pacific Ocean","Indian Ocean","Arctic Ocean","The Atlantic separates them."]],
+ [["What is the capital of Australia?","Canberra","Sydney","Melbourne","Perth","Canberra is Australia's capital."],
+  ["The Ring of Fire is around which ocean?","Pacific Ocean","Atlantic Ocean","Indian Ocean","Arctic Ocean","Volcanoes ring the Pacific."],
+  ["A smaller river that flows into a bigger river is a:","Tributary","Delta","Waterfall","Canal","Tributaries feed larger rivers."],
+  ["Which country is landlocked (no sea coast)?","Nepal","Pakistan","Japan","Italy","Nepal has no coastline."],
+  ["Longitude lines measure distance from the:","Prime Meridian","Equator","North Pole","Tropic of Cancer","Longitude starts at the Prime Meridian."],
+  ["Which is the largest island in the world?","Greenland","Borneo","Madagascar","Sumatra","Greenland is the largest island."]],
+ [["What is the capital of Kazakhstan?","Astana","Almaty","Tashkent","Bishkek","Astana is Kazakhstan's capital."],
+  ["The Strait of Malacca lies between Malaysia and:","Sumatra","Java","Borneo","Thailand","It separates Malaysia from Sumatra."],
+  ["Fjords are most famous in which country?","Norway","Spain","Egypt","Brazil","Norway's fjords are world famous."],
+  ["Time zones exist mainly because Earth:","Rotates on its axis","Orbits the Sun","Has a Moon","Is tilted","Rotation brings day and night at different times."],
+  ["Which river flows through Baghdad?","Tigris","Euphrates only","Nile","Jordan","The Tigris flows through Baghdad."],
+  ["The Kalahari Desert is in which continent?","Africa","Asia","Australia","South America","The Kalahari is in southern Africa."]]
+],
+logic:[
+ [["⭐ 🌙 ⭐ 🌙 — what comes next?","⭐","🌙","☀️","☁️","Star, moon, star, moon…"],
+  ["Which food does not belong with the fruits?","Carrot","Apple","Banana","Orange","A carrot is a vegetable, the others are fruits."],
+  ["Which number is the biggest?","9","6","7","4","9 is bigger than 7, 6 and 4."],
+  ["Which shape has no corners?","Circle","Square","Triangle","Rectangle","A circle is round with no corners."],
+  ["The day after Friday is:","Saturday","Sunday","Thursday","Monday","After Friday comes Saturday."],
+  ["There are 5 birds and 2 fly away. How many stay?","3","2","5","7","5 − 2 = 3."]],
+ [["10, 20, 30, 40 — next number?","50","45","60","35","Add 10 each time."],
+  ["What is half of 24?","12","14","10","8","24 ÷ 2 = 12."],
+  ["Which shape has no straight sides?","Circle","Square","Triangle","Rectangle","A circle has one curved side."],
+  ["How many letters are in the word QUEST?","5","4","6","7","Q-U-E-S-T has 5 letters."],
+  ["3 bags have 6 marbles each. Total marbles:","18","9","12","24","3 × 6 = 18."],
+  ["Which number is even?","14","9","15","21","14 can be split into two equal parts."]],
+ [["5, 10, 20, 40 — next number?","80","60","50","45","Double each time."],
+  ["Which of these is a prime number?","13","15","21","27","13 has only two factors: 1 and 13."],
+  ["A right angle measures:","90 degrees","45 degrees","180 degrees","60 degrees","A right angle is 90°."],
+  ["A fair coin is tossed. The chance of heads is:","1 out of 2","1 out of 3","1 out of 4","Certain","Heads or tails — 1 out of 2."],
+  ["1, 4, 9, 16 — next number?","25","20","24","36","Square numbers: 1², 2², 3², 4², 5²."],
+  ["If A=1, B=2, C=3 … what is C + A + T worth?","24","20","18","26","C=3, A=1, T=20, total 24."]],
+ [["2, 3, 5, 7, 11 — next number?","13","12","15","17","These are prime numbers; 13 is next."],
+  ["You have 3 shirts and 2 pairs of trousers. How many outfits?","6","5","9","12","3 × 2 = 6 combinations."],
+  ["The binary number 101 equals which decimal number?","5","3","6","10","101 = 4 + 0 + 1 = 5."],
+  ["If all roses are flowers and some flowers fade quickly, then:","Some roses may fade quickly","All roses fade quickly","No roses fade","Roses are not flowers","We cannot be certain — only may."],
+  ["A price rises from Rs 200 to Rs 250. The increase is:","25%","20%","50%","10%","50 is 25% of 200."],
+  ["Which letter completes the series: B, D, G, K, ?","P","O","N","Q","Gaps grow: +2, +3, +4, +5."]]
+]};
+Object.keys(EXTRA).forEach(function(subj){
+ EXTRA[subj].forEach(function(band,age){BANK[subj][age]=BANK[subj][age].concat(band)})});
+
+/* ---------- math generator (adaptive by age + difficulty 1..3) ---------- */
+function mathQ(age,diff){
+ var a,b,ans,q,why,skill="Number skills";
+ function opts(v,spread){var s=new Set([v]),guard=0;while(s.size<4&&guard++<300){var d=v+(rnd(spread*2+1)-spread);if(d!==v&&d>=0)s.add(d)}var f=Math.max(0,v)+1;while(s.size<4){if(!s.has(f))s.add(f);f++}return shuffle([...s].map(String))}
+ function strOpts(ans,wrongs){var s=new Set([String(ans)]);wrongs.forEach(function(w){if(s.size<4)s.add(String(w))});
+  var m=String(ans).match(/-?\d+(\.\d+)?/);
+  if(m&&s.size<4){var num=parseFloat(m[0]),pre=String(ans).slice(0,m.index),post=String(ans).slice(m.index+m[0].length);
+   [7,13,-7,21,3].forEach(function(off){if(s.size<4&&num+off>=0)s.add(pre+(num+off)+post)})}
+  return shuffle([...s])}
+ if(Math.random()<0.45){
+  if(age===0){var kind=rnd(3);
+   if(kind===0){a=3+rnd(7);q="Count the stars: "+"⭐".repeat(a);ans=a;why="There are "+a+" stars.";skill="Counting"}
+   else if(kind===1){a=2+rnd(8);b=2+rnd(8);if(b===a)b++;ans=Math.max(a,b);q="Which number is bigger: "+a+" or "+b+"?";why=ans+" is bigger.";skill="Comparing numbers"}
+   else{a=1+rnd(7);ans=a+2;q=a+", "+(a+1)+", ?, "+(a+3)+" — missing number?";why="Count up: "+a+", "+(a+1)+", "+ans+", "+(a+3)+".";skill="Number patterns"}
+   return{q:q,options:opts(ans,3),answer:String(ans),why:why,skill:skill}}
+  if(age===1){var k1=rnd(4);
+   if(k1===0){b=2+rnd(8);ans=3+rnd(9);a=b*ans;q=a+" sweets shared equally among "+b+" friends. Each friend gets?";why=a+" ÷ "+b+" = "+ans+".";skill="Sharing / division"}
+   else if(k1===1){a=pick([12,16,20,24,40]);var fr=pick([2,4]);ans=a/fr;q="What is "+(fr===2?"half":"a quarter")+" of "+a+"?";why=a+" ÷ "+fr+" = "+ans+".";skill="Fractions"}
+   else if(k1===2){a=pick([100,100,200,500]);b=15+rnd(70);ans=a-b;q="A toy costs Rs "+b+". You pay Rs "+a+". Your change?";why=a+" − "+b+" = Rs "+ans+".";skill="Money";return{q:q,options:strOpts("Rs "+ans,["Rs "+(ans+10),"Rs "+Math.max(0,ans-10),"Rs "+(ans+5)]),answer:"Rs "+ans,why:why,skill:skill}}
+   else{a=1+rnd(11);b=1+rnd(4);ans=((a+b-1)%12)+1;q="It is "+a+" o'clock. What time is it "+b+" hours later?";why=a+" + "+b+" hours is "+ans+" o'clock.";skill="Time";return{q:q,options:strOpts(ans+" o'clock",[((ans)%12)+1+" o'clock",((ans+10)%12)+1+" o'clock",((ans+1)%12)+1+" o'clock"]),answer:ans+" o'clock",why:why,skill:skill}}
+   return{q:q,options:opts(ans,Math.max(3,Math.round(ans*0.4))),answer:String(ans),why:why,skill:skill}}
+  if(age===2){var k2=rnd(4);
+   if(k2===0){a=4+rnd(9);b=3+rnd(8);ans=a*b;q="A rectangle is "+a+" cm long and "+b+" cm wide. Its area?";why="Area = "+a+" × "+b+" = "+ans+" cm².";skill="Area";return{q:q,options:strOpts(ans+" cm²",[(ans+a)+" cm²",(ans+2*b)+" cm²",(2*(a+b))+" cm²"]),answer:ans+" cm²",why:why,skill:skill}}
+   else if(k2===1){var x=4+rnd(10),y=6+rnd(10),z=8+rnd(10);ans=Math.round((x+y+z)/3);q="Find the average of "+x+", "+y+" and "+z+".";why="("+x+"+"+y+"+"+z+") ÷ 3 = "+((x+y+z)/3)+".";skill="Averages";if((x+y+z)%3!==0){z+=3-((x+y+z)%3);ans=(x+y+z)/3;q="Find the average of "+x+", "+y+" and "+z+".";why="("+x+"+"+y+"+"+z+") ÷ 3 = "+ans+"."}return{q:q,options:opts(ans,4),answer:String(ans),why:why,skill:skill}}
+   else if(k2===2){a=pick([24,36,48,60,72]);b=pick([3,4,6]);ans=a/b*(b-1);q="What is "+(b-1)+"/"+b+" of "+a+"?";why=a+" ÷ "+b+" = "+(a/b)+", times "+(b-1)+" is "+ans+".";skill="Fractions"}
+   else{var d1=(10+rnd(40))/10,d2=(5+rnd(30))/10;var tot=Math.round((d1+d2)*10)/10;q="What is "+d1.toFixed(1)+" + "+d2.toFixed(1)+"?";why=d1.toFixed(1)+" + "+d2.toFixed(1)+" = "+tot.toFixed(1)+".";skill="Decimals";return{q:q,options:strOpts(tot.toFixed(1),[(tot+0.5).toFixed(1),(tot-0.3).toFixed(1),(tot+1).toFixed(1)]),answer:tot.toFixed(1),why:why,skill:skill}}
+   return{q:q,options:opts(ans,Math.max(4,Math.round(ans*0.3))),answer:String(ans),why:why,skill:skill}}
+  var k3=rnd(4);
+  if(k3===0){a=pick([200,300,400,500]);b=pick([10,20,25]);ans=a+a*b/100;q="A Rs "+a+" item rises by "+b+"%. New price?";why=b+"% of "+a+" is "+(a*b/100)+", so Rs "+ans+".";skill="Percentage change";return{q:q,options:strOpts("Rs "+ans,["Rs "+(ans+20),"Rs "+(ans-20),"Rs "+(a+b)]),answer:"Rs "+ans,why:why,skill:skill}}
+  if(k3===1){a=2+rnd(4);b=2+rnd(4);if(b===a)b=b%5+2;var unit=pick([10,20,30]);ans=a*unit;q="Rs "+((a+b)*unit)+" is shared in the ratio "+a+":"+b+". The first share?";why="Total parts "+(a+b)+", one part Rs "+unit+", first share Rs "+ans+".";skill="Ratio";return{q:q,options:strOpts("Rs "+ans,["Rs "+(b*unit),"Rs "+(ans+unit),"Rs "+Math.max(unit,ans-unit)]),answer:"Rs "+ans,why:why,skill:skill}}
+  if(k3===2){a=3+rnd(7);ans=Math.pow(2,a);q="What is 2^"+a+" (2 to the power "+a+")?";why="2 multiplied by itself "+a+" times is "+ans+".";skill="Powers";return{q:q,options:opts(ans,Math.max(8,ans/2)),answer:String(ans),why:why,skill:skill}}
+  a=4+rnd(12);ans=a;q="What is the square root of "+(a*a)+"?";why=a+" × "+a+" = "+(a*a)+", so the square root is "+a+".";skill="Square roots";
+  return{q:q,options:opts(ans,4),answer:String(ans),why:why,skill:skill};
+ }
+ if(age===0){
+   if(diff===1){a=1+rnd(5);b=1+rnd(5);ans=a+b;q=a+" + "+b+" = ?";why=a+" plus "+b+" makes "+ans+".";skill="Adding"}
+   else if(diff===2){a=3+rnd(8);b=1+rnd(a);ans=a-b;q=a+" − "+b+" = ?";why=a+" take away "+b+" leaves "+ans+".";skill="Subtracting"}
+   else{a=2+rnd(9);ans=a+1;q="What number comes after "+a+"?";why="After "+a+" comes "+ans+".";skill="Counting"}
+ }else if(age===1){
+   if(diff===1){a=12+rnd(40);b=5+rnd(30);ans=a+b;q=a+" + "+b+" = ?";why=a+" + "+b+" = "+ans+".";skill="Adding"}
+   else if(diff===2){a=2+rnd(8);b=2+rnd(8);ans=a*b;q=a+" × "+b+" = ?";why=a+" groups of "+b+" make "+ans+".";skill="Times tables"}
+   else{a=48+rnd(52);b=11+rnd(30);ans=a-b;q="A shop had "+a+" pencils. It sold "+b+". How many are left?";why=a+" − "+b+" = "+ans+".";skill="Word problems"}
+ }else if(age===2){
+   if(diff===1){a=6+rnd(9);b=6+rnd(9);ans=a*b;q=a+" × "+b+" = ?";why=a+" × "+b+" = "+ans+".";skill="Multiplication"}
+   else if(diff===2){b=3+rnd(9);ans=4+rnd(12);a=b*ans;q=a+" ÷ "+b+" = ?";why=b+" × "+ans+" = "+a+", so "+a+" ÷ "+b+" = "+ans+".";skill="Division"}
+   else{var n=pick([20,40,50,80,100,200]);var p=pick([10,25,50]);ans=n*p/100;q="What is "+p+"% of "+n+"?";why=p+"% of "+n+" is "+ans+".";skill="Percentages"}
+ }else{
+   if(diff===1){a=3+rnd(12);ans=a*a;q="What is "+a+"² ( "+a+" × "+a+" )?";why=a+" × "+a+" = "+ans+".";skill="Squares"}
+   else if(diff===2){a=2+rnd(9);b=3+rnd(15);ans=b;q="Solve: "+a+"x = "+(a*b)+".  x = ?";why="Divide both sides by "+a+": x = "+b+".";skill="Algebra"}
+   else{a=pick([60,80,120,150,240]);b=pick([2,3,4,5,6]);ans=a/b;q="A car travels "+a+" km in "+b+" hours. Average speed?";why=a+" ÷ "+b+" = "+ans+" km/h.";skill="Speed";return{q:q,options:shuffle([ans,ans+10,ans-5,ans+20].map(function(v){return v+" km/h"})),answer:ans+" km/h",why:why,skill:skill}}
+ }
+ return{q:q,options:opts(ans,Math.max(3,Math.round(ans*0.35))),answer:String(ans),why:why,skill:skill};
+}
+function bankQ(subject,age){
+ var list=BANK[subject][age],item=pick(list);
+ return{q:item[0],options:shuffle(item.slice(1,5)),answer:item[1],why:item[5],skill:SUBJECTS.filter(function(s){return s.id===subject})[0].short};
+}
+function makeQ(subject,age,forceDiff){
+ var diff=forceDiff||S.diff[subject]||1;
+ var base = subject==="math" ? mathQ(age,diff) : bankQ(subject,age);
+ base.subject=subject;return base;
+}
+function masteryOf(id){var m=S.mastery[id];if(!m||!m.attempts)return 0;return Math.round(m.correct/m.attempts*100)}
+function subjById(id){return SUBJECTS.filter(function(s){return s.id===id})[0]}
+
+/* ---------- sound ---------- */
+var AC=null;
+function beep(freq,dur,type,delay){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+ var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(.16,AC.currentTime+(delay||0));
+ g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(delay||0)+dur);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+(delay||0));o.stop(AC.currentTime+(delay||0)+dur)}catch(e){}}
+function sndClick(){beep(600,.07,"triangle")}
+function sndGood(){beep(660,.12,"sine");beep(880,.14,"sine",.1);beep(1320,.2,"sine",.2)}
+function sndBad(){beep(220,.25,"sawtooth")}
+function sndCoin(){beep(1568,.09,"square");beep(2093,.22,"square",.08)}
+function sndWin(){[523,659,784,1047].forEach(function(f,i){beep(f,.22,"triangle",i*.13)})}
+function sndLevel(){[392,523,659,784,1047,1319].forEach(function(f,i){beep(f,.2,"triangle",i*.1)})}
+function sndPet(){beep(880,.12,"sine");beep(1175,.16,"sine",.1);beep(1568,.24,"sine",.22)}
+function sndBoss(){beep(196,.3,"sawtooth");beep(147,.4,"sawtooth",.18)}
+function sndHit(){beep(160,.14,"square");beep(90,.2,"square",.06)}
+function sndTick(){beep(1200,.03,"square")}
+
+
+/* ---------- confetti ---------- */
+var confettiParts=[],confettiRun=false;
+function confetti(n){
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var cv=$("confettiCanvas"),ctx=cv.getContext("2d");
+ cv.width=innerWidth;cv.height=innerHeight;
+ var colors=["#ffc21c","#ff5d8f","#22b573","#1e88e5","#7c5cff","#ff8a3d"];
+ for(var i=0;i<(n||90);i++)confettiParts.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*0.35,
+  w:6+Math.random()*7,h:8+Math.random()*8,vy:2.2+Math.random()*3.2,vx:-1.6+Math.random()*3.2,
+  rot:Math.random()*Math.PI,vr:-0.12+Math.random()*0.24,c:pick(colors)});
+ if(confettiRun)return;confettiRun=true;
+ (function frame(){
+   ctx.clearRect(0,0,cv.width,cv.height);
+   confettiParts=confettiParts.filter(function(pt){return pt.y<cv.height+30});
+   confettiParts.forEach(function(pt){pt.x+=pt.vx+Math.sin(pt.y/28)*0.8;pt.y+=pt.vy;pt.rot+=pt.vr;
+     ctx.save();ctx.translate(pt.x,pt.y);ctx.rotate(pt.rot);ctx.fillStyle=pt.c;
+     ctx.fillRect(-pt.w/2,-pt.h/2,pt.w,pt.h);ctx.restore()});
+   if(confettiParts.length)requestAnimationFrame(frame);
+   else{confettiRun=false;ctx.clearRect(0,0,cv.width,cv.height)}
+ })();
+}
+
+
+/* ---------- advertising (parent area + eligible student home only) ---------- */
+var parentGatePassed=false;      /* session only; never saved */
+var sessionCompleted=false;      /* set when a quiz session finishes */
+var adSdkReady=false, adSdkLoading=false, adCloseTimer=null, rewardedDone=null;
+function adsConfigured(){return AD_CONFIG.enabled===true && AD_CONFIG.appId && AD_CONFIG.appId!=="REPLACE_ME" && AD_CONFIG.sdkUrl && AD_CONFIG.sdkVersion}
+function isStudent13to18(){
+  /* Exact age is not collected. The Students group (ages 9-18+) crosses
+     the 13 and 18 boundaries, so eligibility cannot be proved: treat as
+     under 13 and show no student ads until an exact-age check exists. */
+  return false;
+}
+function adsAllowedHere(area){
+  if(typeof portalActive==="function" && portalActive())return false; /* Portal Mode: platform ads only */
+  if(!adsConfigured())return false;
+  if(area==="parent")return parentGatePassed && $("scr-parents").classList.contains("on");
+  if(area==="student")return isStudent13to18() && $("scr-home").classList.contains("on");
+  return false; /* every child-facing screen: never */
+}
+function adRequestFlags(){return {nonPersonalised:true,childDirected:true,provider:AD_CONFIG.provider,appId:AD_CONFIG.appId}}
+function loadAdSdk(area){
+  if(!adsAllowedHere(area)||adSdkReady||adSdkLoading)return;
+  adSdkLoading=true;
+  var sc=document.createElement("script");
+  sc.src=AD_CONFIG.sdkUrl; sc.async=true;
+  sc.onload=function(){adSdkLoading=false;adSdkReady=true;renderParentAds();renderStudentAds()};
+  sc.onerror=function(){adSdkLoading=false;adSdkReady=false};
+  document.head.appendChild(sc);
+}
+function renderParentAds(){
+  var banner=$("parentBannerAd");
+  if(banner)banner.classList.toggle("on",adsAllowedHere("parent")&&adSdkReady);
+  var sp=$("sponsorBlock"),sl=$("sponsorList");
+  if(sp&&sl){sl.innerHTML="";var showS=parentGatePassed&&!portalActive()&&SPONSORS.length>0;
+    sp.style.display=showS?"":"none";
+    if(showS)SPONSORS.forEach(function(x){var a=document.createElement("a");a.className="sponsoritem";
+      a.href=x.url;a.target="_blank";a.rel="sponsored noopener";a.textContent="Sponsored · "+x.title;sl.appendChild(a)})}
+  var af=$("affiliateBlock"),al=$("affiliateList");
+  if(af&&al){al.innerHTML="";var showA=parentGatePassed&&!portalActive()&&AFFILIATE_LINKS.length>0;
+    af.style.display=showA?"":"none";
+    if(showA)AFFILIATE_LINKS.forEach(function(x){var a=document.createElement("a");a.className="affitem";
+      a.href=x.url;a.target="_blank";a.rel="sponsored noopener";a.textContent="Affiliate link · "+x.title;al.appendChild(a)})}
+  renderPackButtons("parentPackButtons",["school","worksheets","family","support","whitelabel"]);
+  if(adsAllowedHere("parent"))loadAdSdk("parent");
+}
+function renderStudentAds(){
+  var area=$("studentAdArea"),btn=$("rewardedAdBtn");
+  var show=adsAllowedHere("student")&&adSdkReady&&S.adBonusDate!==todayStr();
+  if(area)area.classList.toggle("on",!!show);
+  if(btn)btn.style.display=show?"":"none";
+  if(adsAllowedHere("student"))loadAdSdk("student");
+}
+function openAdOverlay(skipAfterSec,onClose){
+  var btn=$("adCloseBtn");btn.disabled=true;btn.textContent="Close ("+skipAfterSec+")";
+  $("adOverlay").classList.add("on"); /* close button visible immediately */
+  var left=skipAfterSec;clearInterval(adCloseTimer);
+  adCloseTimer=setInterval(function(){left--;if(left<=0){clearInterval(adCloseTimer);
+    btn.disabled=false;btn.textContent="Close"}else btn.textContent="Close ("+left+")"},1000);
+  btn.onclick=function(){if(btn.disabled)return;clearInterval(adCloseTimer);
+    $("adOverlay").classList.remove("on");$("adSlot").innerHTML="";if(onClose)onClose()};
+}
+function maybeShowStudentInterstitial(){
+  if(!sessionCompleted||!adsAllowedHere("student")||!adSdkReady)return;
+  var last=0;try{last=+sessionStorage.getItem("nsqLastInterstitial")||0}catch(e){}
+  if(Date.now()-last<30*60*1000)return; /* at most once every 30 minutes */
+  try{sessionStorage.setItem("nsqLastInterstitial",String(Date.now()))}catch(e){}
+  sessionCompleted=false;
+  /* Network SDK renders into #adSlot here using adRequestFlags() only.
+     No personal/progress/age/name/device data is ever passed. */
+  openAdOverlay(5,null);
+}
+function watchRewardedAd(){
+  if(!adsAllowedHere("student")||!adSdkReady||S.adBonusDate===todayStr())return;
+  rewardedDone=function(completed){
+    if(!completed)return;
+    S.adBonusDate=todayStr();S.coins+=AD_CONFIG.rewardedBonusCoins;save();renderHome();
+    toast("+"+AD_CONFIG.rewardedBonusCoins+" bonus coins")};
+  /* SDK must call rewardedDone(true) only after a completed view.
+     With no configured network this path is unreachable. */
+  openAdOverlay(5,function(){if(rewardedDone)rewardedDone(false);rewardedDone=null});
+}
+
+/* ---------- navigation ---------- */
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});$(id).classList.add("on");$("main").scrollTop=0;if(id!=="scr-parents"&&id!=="scr-teacher")parentGatePassed=false;if(id!=="scr-quiz")stopSpeaking();renderParentAds();renderStudentAds()}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},2600)}
+function awardBadge(id){if(S.badges.indexOf(id)<0){S.badges.push(id);var b=BADGES.filter(function(x){return x.id===id})[0];toast("New badge: "+b.icon+" "+b.name);return b}return null}
+
+
+/* ---------- accessibility, read-aloud, sharing, packs ---------- */
+function applyA11y(){
+ document.body.classList.toggle("large-text",!!S.largeText);
+ document.body.classList.toggle("high-contrast",!!S.highContrast);
+ var lt=$("settingsLargeText"),hc=$("settingsContrast"),ra=$("settingsReadAloud");
+ if(lt)lt.textContent=S.largeText?"🔠 Large Text: On":"🔠 Large Text: Off";
+ if(hc)hc.textContent=S.highContrast?"◐ High Contrast: On":"◐ High Contrast: Off";
+ if(ra)ra.textContent=readAloudEnabled()?"🗣️ Read Aloud: On":"🗣️ Read Aloud: Off";
+ updateSpeakBtn();
+}
+function readAloudEnabled(ageIdx){
+ if(S.readAloud!=null)return !!S.readAloud;
+ var i=ageIdx!=null?ageIdx:(typeof Q!=="undefined"&&Q&&Q.cfg?Q.cfg.age:S.age);
+ return i===0; /* default on for Little Explorers, off for Students */
+}
+function updateSpeakBtn(){
+ var b=$("speakBtn");if(!b)return;
+ var on=readAloudEnabled();
+ b.setAttribute("aria-pressed",on?"true":"false");
+ b.textContent=on?"🔊 Read aloud: On":"🔇 Read aloud: Off";
+}
+function stopSpeaking(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function speakQuestion(){
+ if(!window.speechSynthesis||typeof Q==="undefined"||!Q||!Q.qs[Q.idx])return;
+ stopSpeaking();
+ var q=Q.qs[Q.idx];
+ var text=q.q+". "+q.options.map(function(o,i){return "ABCD"[i]+". "+o}).join(". ")+".";
+ try{
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang="en-GB";u.rate=Q.cfg.age===0?0.85:0.95;
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){
+ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function shareText(title,text){
+ if(portalActive()){toast("Sharing is hidden in Portal Mode.");return}
+ if(navigator.share){navigator.share({title:title,text:text}).catch(function(){})}
+ else copyText(text,"Message copied — paste it anywhere to share!");
+}
+function shareCanvas(cv,filename,title,text){
+ if(portalActive()){toast("Sharing is hidden in Portal Mode.");return}
+ function download(){var a=document.createElement("a");a.href=cv.toDataURL("image/png");
+  a.download=filename;a.click();copyText(text,"Card downloaded and message copied — share them anywhere!")}
+ try{
+  if(navigator.share&&navigator.canShare&&cv.toBlob){
+   cv.toBlob(function(blob){
+    if(!blob){download();return}
+    var file=new File([blob],filename,{type:"image/png"});
+    if(navigator.canShare({files:[file]})){
+     navigator.share({title:title,text:text,files:[file]}).catch(function(){});
+    }else download();
+   },"image/png");
+  }else download();
+ }catch(e){download()}
+}
+var PACK_DEFS={
+ school:{label:"🏫 School Pack",url:function(){return EARNING_LINKS.schoolPackUrl||EARNING_LINKS.schoolLicenceUrl}},
+ worksheets:{label:"🖨️ Printable Worksheets Pack",url:function(){return EARNING_LINKS.worksheetPackUrl}},
+ family:{label:"👨‍👩‍👧 Family Pack (ad-free, optional)",url:function(){return EARNING_LINKS.familyPackUrl}},
+ support:{label:"💚 Support Nexa (pay what you want)",url:function(){return EARNING_LINKS.supportUrl||EARNING_LINKS.donationUrl}},
+ whitelabel:{label:"🏷️ White-Label Pack for Schools and Tuition Centres",url:function(){return EARNING_LINKS.whiteLabelUrl}}
+};
+function openPack(kind){
+ if(portalActive()){toast("Packs are hidden in Portal Mode.");return}
+ var url=PACK_DEFS[kind].url();
+ if(!url){toast("Coming soon. This pack link is not set yet — free learning stays open.");return}
+ window.open(url,"_blank","noopener");
+}
+function renderPackButtons(containerId,kinds){
+ var wrap=$(containerId);if(!wrap)return;
+ wrap.innerHTML="";
+ if(portalActive()||!parentGatePassed)return;
+ kinds.forEach(function(kind){
+  var b=document.createElement("button");
+  b.className="bigbtn ghost";b.textContent=PACK_DEFS[kind].label;
+  b.onclick=function(){sndClick();
+   if(!parentGatePassed){requireGate(function(){openPack(kind)},"open Support and Packs");return}
+   openPack(kind)};
+  wrap.appendChild(b)});
+}
+function applyWhiteLabel(){
+ if(!WHITE_LABEL.enabled)return;
+ if(WHITE_LABEL.logoText)$("brandTitle").textContent=WHITE_LABEL.logoText;
+ if(WHITE_LABEL.orgName)$("brandSub").textContent=("BY "+WHITE_LABEL.orgName).toUpperCase();
+ if(WHITE_LABEL.primaryColor)document.documentElement.style.setProperty("--ink",WHITE_LABEL.primaryColor);
+ if(WHITE_LABEL.accentColor)document.documentElement.style.setProperty("--gold",WHITE_LABEL.accentColor);
+ if(WHITE_LABEL.logoText)document.title=WHITE_LABEL.logoText;
+}
+/* clip-ready celebration moments (boss win / pet unlock / level up) */
+var momentQueue=[],momentCurrent=null;
+function queueMoment(emoji,title,text){
+ momentQueue.push({emoji:emoji,title:title,text:text});
+}
+function showNextMoment(){
+ if(momentCurrent||!momentQueue.length)return;
+ if($("scr-quiz").classList.contains("on")){setTimeout(showNextMoment,1000);return}
+ momentCurrent=momentQueue.shift();
+ $("momentEmoji").textContent=momentCurrent.emoji;
+ $("momentTitle").textContent=momentCurrent.title;
+ $("momentText").textContent=momentCurrent.text;
+ $("momentShare").style.display=portalActive()?"none":"";
+ $("momentOverlay").classList.add("on");
+ confetti(140);sndWin();
+}
+$("momentClose").onclick=function(){sndClick();$("momentOverlay").classList.remove("on");
+ momentCurrent=null;setTimeout(showNextMoment,250)};
+$("momentShare").onclick=function(){sndClick();if(!momentCurrent)return;
+ shareText("Nexa Student Quest",momentCurrent.title+" "+momentCurrent.text+
+  " Play Nexa Student Quest and earn coins for every correct answer!")};
+
+/* ---------- home render ---------- */
+function spinAvailable(){return S.spinTickets>0} /* tickets are earned only from the Daily Mission and Boss Quiz; never bought */
+function renderHome(){
+ $("coinCount").textContent=S.coins;$("starCount").textContent=S.stars;
+ $("streakCount").textContent=S.streak;
+ $("soundBtn").textContent=S.sound?"🔊":"🔇";
+ $("ageBannerText").textContent=AGES[S.age].emoji+" "+ageLevelText();
+ var done=S.dailyDone===todayStr();
+ var due=S.review.filter(function(r){return r.due<=Date.now()}).length;
+ $("missionStreak").textContent="🔥 "+S.streak+"-day streak";
+ $("missionText").textContent=done
+   ?"Nori says: Daily Mission complete! "+(due?due+" review questions are ready on Review Island.":"Try the Boss Quiz to earn a Lucky Spin ticket!")
+   :"Hi, I am Nori the Owl! Answer 5 mixed questions. You earn coins for every correct answer, and finishing today's mission earns a Lucky Spin ticket.";
+ $("missionBtn").textContent=done?"Done ✓":"Start";
+ $("petBadge").textContent=petById(S.pet).icon;
+ /* explorer level map */
+ var lv=explorerLevel();
+ $("lvNum").textContent=lv.level;
+ $("lvTitle").textContent="Explorer Level "+lv.level+(lv.level>=8?" · Nova the Dragon unlocked!":"");
+ $("lvNext").textContent=lv.into+" / "+lv.need+" XP to Level "+(lv.level+1);
+ $("xpFill").style.width=lv.pct+"%";
+ var path=$("lvPath");path.innerHTML="";
+ for(var i=1;i<=10;i++){var d=document.createElement("i");
+   d.className=i<lv.level?"on":i===lv.level?"now":"";path.appendChild(d)}
+ /* islands with level pips */
+ var wrap=$("islands");wrap.innerHTML="";
+ SUBJECTS.forEach(function(s,i){
+   var m=masteryOf(s.id),rounds=S.rounds[s.id]||0,level=Math.min(10,rounds+1);
+   var pips="";for(var j=1;j<=10;j++)pips+="<i class='"+(j<=level?"on":"")+"'></i>";
+   var b=document.createElement("button");b.className="island"+(i===4?" wide":"");b.style.background=s.color;
+   b.innerHTML="<span class='lvlchip'>Lv "+level+"</span><h3>"+s.name+"</h3><p>"+s.desc+"</p>"+
+     "<div class='bar'><i style='width:"+m+"%'></i></div><div class='pips'>"+pips+"</div>"+
+     "<div class='meta'>Mastery "+m+"% · "+rounds+" rounds</div><div class='art'>"+s.art+"</div>";
+   b.onclick=function(){sndClick();startQuiz({mode:"island",subject:s.id,count:8,title:s.name})};
+   wrap.appendChild(b)});
+ $("reviewCount").textContent=due?"("+due+")":"";
+ $("bossLevel").textContent="Lv "+(S.bossWins+1);
+ var spinBtn=$("spinBtn");
+ spinBtn.querySelectorAll(".dot").forEach(function(x){x.remove()});
+ if(spinAvailable()){var dot=document.createElement("span");dot.className="dot";
+   dot.textContent=S.spinTickets+" ticket"+(S.spinTickets>1?"s":"");spinBtn.appendChild(dot)}
+ var pets=unlockedPets();
+ $("petCount").textContent="("+pets.length+"/"+PETS.length+")";
+ $("badgeCount").textContent="("+S.badges.length+"/"+BADGES.length+")";
+ $("petStripSub").textContent=petById(S.pet).name+" is with you · tap to change";
+ var pc=$("petCircles");pc.innerHTML="";
+ PETS.forEach(function(pt){var sp=document.createElement("span");
+   sp.textContent=pt.test()?pt.icon:"❔";
+   sp.className=(pt.test()?"":"locked")+(S.pet===pt.id?" sel":"");
+   sp.title=pt.name;pc.appendChild(sp)});
+ applyPortal();renderStudentAds();
+}
+
+/* ---------- quiz engine ---------- */
+var Q=null;
+function buildQuestions(cfg){
+ var qs=[],used={},guard=0,recent=S.recent||[];
+ while(qs.length<cfg.count&&guard++<600){
+   var subj=cfg.subject||pick(SUBJECTS).id;
+   var age=cfg.age!=null?cfg.age:S.age;
+   var q=makeQ(subj,age,cfg.mode==="boss"?3:null);
+   if(used[q.q])continue;
+   if(recent.indexOf(q.q)>=0&&guard<350)continue;
+   used[q.q]=1;qs.push(q);
+ }
+ S.recent=recent.concat(qs.map(function(q){return q.q})).slice(-80);
+ return qs;
+}
+var BOSSES=[{face:"🐲",name:"Grumblo the Dragon"},{face:"🦖",name:"Rex the Riddle Dino"},
+ {face:"👾",name:"Zorp the Space Brain"},{face:"🦉",name:"Professor Hoot"},{face:"🐙",name:"Octavia the Octopus"}];
+function startQuiz(cfg){
+ cfg.age=cfg.age!=null?cfg.age:S.age;
+ var qs;
+ if(cfg.mode==="review"){
+   var due=S.review.filter(function(r){return r.due<=Date.now()});
+   var pool=due.length?due:S.review;
+   if(!pool.length){toast("Review Island is empty. Play an island first!");return}
+   qs=shuffle(pool).slice(0,Math.min(8,pool.length)).map(function(r){return{q:r.q,options:shuffle(r.options),answer:r.answer,why:r.why,subject:r.subject,skill:r.skill,reviewKey:r.q}});
+   cfg.count=qs.length;
+ }else if(cfg.mode==="placement"){
+   qs=SUBJECTS.map(function(s){return makeQ(s.id,cfg.age)});qs.push(makeQ("math",cfg.age));qs=shuffle(qs);cfg.count=qs.length;
+ }else qs=buildQuestions(cfg);
+ Q={cfg:cfg,qs:qs,idx:0,score:0,coins:0,streak:0,answered:false,newBadges:[],levelBefore:explorerLevel().level,failed:false};
+ if(cfg.mode==="boss"){var boss=BOSSES[S.bossWins%BOSSES.length];
+   Q.boss={face:boss.face,name:boss.name+" · Level "+(S.bossWins+1),hp:8,max:8,hearts:3};
+   S.bossPlays++;save();setTimeout(sndBoss,250)}
+ show("scr-quiz");renderQ();
+}
+function sayMascot(text,mood){var f=$("mascotFace");$("mascotSay").textContent=text;
+ f.textContent=mood==="sad"?"🦉":petById(S.pet).icon==="🦉"?"🦉":"🦉"+petById(S.pet).icon;
+ f.className="mface"+(mood?" "+mood:"");
+ if(mood)setTimeout(function(){f.className="mface"},650)}
+function renderQ(){
+ var q=Q.qs[Q.idx];
+ Q.answered=false;
+ $("qProgFill").style.width=(Q.idx/Q.qs.length*100)+"%";
+ $("quizCoins").textContent=Q.coins;
+ var s=subjById(q.subject);
+ Q.qStart=Date.now();
+ $("quizStreak").textContent=Q.streak;
+ var bb=$("bossBar");
+ if(Q.boss){bb.classList.add("on");$("bossFace").textContent=Q.boss.face;
+   $("bossName").textContent=Q.boss.name+" — answer 8 correctly to win!";
+   $("bossHp").style.width=(Q.boss.hp/Q.boss.max*100)+"%";
+   $("bossHearts").textContent="❤️".repeat(Math.max(0,Q.boss.hearts))+"🖤".repeat(3-Math.max(0,Q.boss.hearts));
+ }else bb.classList.remove("on");
+ sayMascot(Q.idx===0?(Q.boss?"Careful, Explorer — the boss is watching!":"You can do it, Explorer!")
+   :pick(["Think carefully…","You have got this!","Read every answer first.","Trust your brain, Explorer!"]),"");
+ $("qTag").textContent=(Q.cfg.title||"Quest").toUpperCase()+" · "+s.short.toUpperCase()+" · "+(Q.idx+1)+"/"+Q.qs.length;
+ $("qText").textContent=q.q;
+ $("qSub").textContent="Skill: "+q.skill+" · "+ageLevelText(Q.cfg.age);
+ var fb=$("qFeedback");fb.className="feedback";fb.innerHTML="";
+ $("nextBtn").style.display="none";$("hintBtn").style.display="";
+ var opts=$("qOpts");opts.innerHTML="";
+ q.options.forEach(function(o,i){
+   var b=document.createElement("button");b.className="opt";
+   b.setAttribute("aria-label","Answer "+"ABCD"[i]+": "+o);
+   b.innerHTML="<span class='oletter' aria-hidden='true'>"+"ABCD"[i]+"</span>";
+   b.appendChild(document.createTextNode(o));b.dataset.value=o;
+   b.onclick=function(){answer(b,o)};opts.appendChild(b)});
+ updateSpeakBtn();
+ if(readAloudEnabled(Q.cfg.age))setTimeout(speakQuestion,350);
+}
+function coinBurst(fromEl){
+ var card=$("qCard"),r=fromEl.getBoundingClientRect(),cr=card.getBoundingClientRect();
+ for(var i=0;i<10;i++){var c=document.createElement("span");c.className="coin coinburst";c.textContent="★";
+   c.style.left=(r.left-cr.left+r.width/2-13)+"px";c.style.top=(r.top-cr.top)+"px";
+   c.style.setProperty("--dx",(rnd(220)-110)+"px");c.style.setProperty("--dy",(-60-rnd(130))+"px");
+   card.appendChild(c);setTimeout(function(el){return function(){el.remove()}}(c),1050)}
+}
+function answer(btn,choice){
+ if(Q.answered)return;Q.answered=true;stopSpeaking();
+ var q=Q.qs[Q.idx],right=choice===q.answer;
+ document.querySelectorAll(".opt").forEach(function(b){b.disabled=true;
+   if(b.dataset.value===q.answer)b.classList.add("good");
+   else if(b===btn&&!right)b.classList.add("bad")});
+ /* mastery + adaptive difficulty */
+ var m=S.mastery[q.subject]=S.mastery[q.subject]||{correct:0,attempts:0};
+ m.attempts++;S.answered++;
+ if(right){m.correct++;S.correct++;Q.score++;Q.streak++;
+   var speedBonus=(Date.now()-Q.qStart<8000)?5:0;
+   var gain=10+(Q.streak>=3?5:0)+speedBonus;Q.lastGain=gain;Q.lastSpeed=speedBonus;
+   Q.coins+=gain;S.coins+=gain;
+   sndGood();setTimeout(sndCoin,180);coinBurst(btn);
+   if(Q.streak>=3&&(S.diff[q.subject]||1)<3)S.diff[q.subject]=(S.diff[q.subject]||1)+1;
+   if(Q.cfg.mode==="review"){ /* spaced repetition: push further out */
+     S.review=S.review.map(function(r){if(r.q===q.reviewKey){r.stage=Math.min(3,(r.stage||0)+1);
+       r.due=Date.now()+[1,3,7,30][r.stage]*86400000}return r});
+   }
+ }else{
+   Q.streak=0;sndBad();
+   if((S.diff[q.subject]||1)>1)S.diff[q.subject]--;
+   if(Q.cfg.mode!=="review"&&!S.review.some(function(r){return r.q===q.q})){
+     S.review.push({q:q.q,options:q.options,answer:q.answer,why:q.why,subject:q.subject,skill:q.skill,stage:0,due:Date.now()+86400000});
+   }
+   if(Q.cfg.mode==="review"){S.review=S.review.map(function(r){if(r.q===q.reviewKey){r.stage=0;r.due=Date.now()+86400000}return r})}
+ }
+ if(Q.boss){
+   if(right){Q.boss.hp=Math.max(0,Q.boss.hp-1);sndHit();
+     var bf=$("bossFace");bf.classList.remove("hit");void bf.offsetWidth;bf.classList.add("hit")}
+   else{Q.boss.hearts--;if(Q.boss.hearts<=0)Q.failed=true}
+   $("bossHp").style.width=(Q.boss.hp/Q.boss.max*100)+"%";
+   $("bossHearts").textContent="❤️".repeat(Math.max(0,Q.boss.hearts))+"🖤".repeat(3-Math.max(0,Q.boss.hearts));
+ }
+ $("quizStreak").textContent=Q.streak;
+ if(right){sayMascot(Q.streak>=3?"🔥 "+Q.streak+" in a row — amazing!":
+   pick(["Yes! Brilliant work!","Correct! Nori is proud of you!","Super brain power!"]),"happy");
+   if(Q.streak>0&&Q.streak%3===0)confetti(50)}
+ else sayMascot(pick(["Good try! Read why, then keep going.","Mistakes help our brains grow!","Nearly there, Explorer!"]),"sad");
+ var fb=$("qFeedback");fb.className="feedback on "+(right?"good":"bad");
+ fb.innerHTML=(right?"🎉 Correct! +"+Q.lastGain+" coins"+(Q.lastSpeed?" (includes +5 speed bonus ⚡)":"")+(Q.streak>=3?" · 🔥 streak bonus":"")
+   :"💪 Good try! The correct answer is: "+q.answer)+"<p>"+q.why+"</p>";
+ $("hintBtn").style.display="none";
+ var nb=$("nextBtn");nb.style.display="";
+ nb.textContent=(Q.failed||Q.idx+1>=Q.qs.length)?"See Results 🏆":"Next ➜";
+ $("quizCoins").textContent=Q.coins;$("coinCount").textContent=S.coins;
+ save();
+}
+$("nextBtn").onclick=function(){sndClick();stopSpeaking();if(Q.failed){finishQuiz();return}
+ Q.idx++;if(Q.idx>=Q.qs.length)finishQuiz();else renderQ()};
+$("hintBtn").onclick=function(){var q=Q.qs[Q.idx];sndClick();
+ var h="Hint: think about "+q.skill.toLowerCase()+". One answer starts with \""+String(q.answer).charAt(0)+"\".";
+ sayMascot(h,"");toast(h)};
+$("pauseBtn").onclick=function(){sndClick();$("pauseOverlay").classList.add("on")};
+$("resumeBtn").onclick=function(){sndClick();$("pauseOverlay").classList.remove("on")};
+$("quitBtn").onclick=function(){stopSpeaking();$("pauseOverlay").classList.remove("on");save();renderHome();show("scr-home")};
+$("speakBtn").onclick=function(){S.readAloud=!readAloudEnabled();save();applyA11y();if(S.readAloud)speakQuestion();else stopSpeaking()};
+
+function finishQuiz(){
+ $("qProgFill").style.width="100%";
+ var total=Q.qs.length,pct=total?Q.score/total:0;
+ var stars=pct>=0.9?3:pct>=0.6?2:pct>0?1:0;
+ var bonus=stars*10;S.coins+=bonus;Q.coins+=bonus;S.stars+=stars;
+ var cfg=Q.cfg,newOnes=[],notes=[];
+ function tryBadge(id){var b=awardBadge(id);if(b)newOnes.push(b)}
+ tryBadge("first");
+ if(cfg.mode==="island"){S.rounds[cfg.subject]=(S.rounds[cfg.subject]||0)+1;
+   if(masteryOf(cfg.subject)>=60&&(S.mastery[cfg.subject]||{}).attempts>=8)tryBadge(cfg.subject)}
+ if(cfg.mode==="daily"&&S.dailyDone!==todayStr()){S.dailyDone=todayStr();S.coins+=30;Q.coins+=30;S.spinTickets++;tryBadge("daily");notes.push("🎡 Daily Mission complete! You earned a Lucky Spin ticket.")}
+ if(cfg.mode==="review")tryBadge("review");
+ if(pct===1&&total>=5)tryBadge("perfect");
+ if(cfg.mode==="boss"){
+   if(Q.boss&&Q.boss.hp<=0){S.bossWins++;var bossReward=75+S.bossWins*25;
+     S.coins+=bossReward;Q.coins+=bossReward;S.spinTickets++;tryBadge("boss");
+     notes.push("🐲 Boss defeated! +"+bossReward+" bonus coins and a Lucky Spin ticket.")}
+   else notes.push("🐲 The boss survived this time. Practise on the islands and challenge it again!")}
+ if(S.coins>=300)tryBadge("coins");
+ if(cfg.mode==="placement"){S.placementDone=true;
+   SUBJECTS.forEach(function(s){var mm=masteryOf(s.id);S.diff[s.id]=mm>=70?3:mm>=40?2:1})}
+ /* streak */
+ if(S.lastPlay!==todayStr()){var y=new Date(Date.now()-86400000);
+   var yStr=y.getFullYear()+"-"+(y.getMonth()+1)+"-"+y.getDate();
+   S.streak=S.lastPlay===yStr?S.streak+1:1;S.lastPlay=todayStr()}
+ if(S.streak>=3)tryBadge("streak3");
+ var newPets=checkPets(false);
+ if(newPets.length)notes.push("🐾 New pet collected: "+newPets.map(function(x){return x.icon+" "+x.name}).join(", ")+" — tap My Pets to choose your companion!");
+ var lvNow=explorerLevel();
+ if(lvNow.level>Q.levelBefore)notes.push("⬆️ Level up! You are now Explorer Level "+lvNow.level+".");
+ /* teacher class data + local leaderboard (this device only) */
+ if(cfg.mode==="teacher"){
+  if(!Array.isArray(S.classLog))S.classLog=[];
+  if(!Array.isArray(S.leaderboard))S.leaderboard=[];
+  var team=(S.teamName||"").trim()||"Class Team";
+  var entry={date:new Date().toISOString(),code:S.challengeCode||"",team:team,
+   subject:cfg.subject?subjById(cfg.subject).short:"Mixed",level:ageDetailText(cfg.age),
+   score:Q.score,total:total,stars:stars};
+  S.classLog.push(entry);S.leaderboard.push(entry);
+  S.leaderboard.sort(function(a,b){return b.stars-a.stars||b.score-a.score});
+  S.leaderboard=S.leaderboard.slice(0,50);S.classLog=S.classLog.slice(-200);
+ }
+ /* clip-ready moments, shown one at a time on the results screen */
+ if(cfg.mode==="boss"&&Q.boss&&Q.boss.hp<=0)
+  queueMoment("🏆","Boss Defeated!","Can you beat 8 questions? I defeated "+Q.boss.name+" and earned a Lucky Spin ticket!");
+ newPets.forEach(function(pt){queueMoment(pt.icon,"New Pet Unlocked!","I collected "+pt.name+" in Nexa Student Quest!")});
+ if(lvNow.level>Q.levelBefore)
+  queueMoment("⬆️","Level Up!","I reached Explorer Level "+lvNow.level+" in Nexa Student Quest!");
+ save();sndWin();
+ if(lvNow.level>Q.levelBefore){setTimeout(sndLevel,350);confetti(150)}
+ else if(cfg.mode==="boss"&&Q.boss&&Q.boss.hp<=0)confetti(170);
+ else if(pct>=0.6)confetti(110);
+ $("resMascot").textContent=cfg.mode==="boss"?(Q.boss&&Q.boss.hp<=0?"🦉🏆":"🦉💪"):pct>=0.8?"🦉🎉":"🦉⭐";
+ $("resTitle").textContent=cfg.mode==="boss"?(Q.boss&&Q.boss.hp<=0?"Boss Defeated!":"The Boss Escaped…")
+   :cfg.mode==="placement"?"Placement Check Complete!":pct>=0.8?"Amazing work, Explorer!":pct>=0.5?"Great work, Explorer!":"Good effort — keep practising!";
+ $("resExtra").textContent=notes.join(" ");
+ $("resSpin").style.display=spinAvailable()?"":"none";
+ $("resStars").innerHTML=[1,2,3].map(function(i){return "<span class='"+(i<=stars?"":"off")+"'>⭐</span>"}).join("");
+ $("resCoins").textContent="+"+Q.coins+" coins";
+ $("resScore").textContent=Q.score+"/"+total;
+ var subj=cfg.subject||"math";
+ $("resMastery").textContent=(cfg.subject?masteryOf(cfg.subject):Math.round(pct*100))+"%";
+ $("resBadge").textContent=(newOnes.length?"New badge earned: "+newOnes.map(function(b){return b.icon+" "+b.name}).join(", "):"")+
+   (cfg.mode==="placement"?" Your islands are now set to the right level for you.":"")+
+   (S.streak>1?" 🔥 "+S.streak+"-day learning streak!":"");
+ var sb=$("shareBossBtn");
+ sb.style.display=(cfg.mode==="boss"&&Q.boss&&Q.boss.hp<=0&&!portalActive())?"":"none";
+ sessionCompleted=true;show("scr-results");renderHome();
+ setTimeout(showNextMoment,650);
+}
+$("resHome").onclick=function(){sndClick();renderHome();show("scr-home");maybeShowStudentInterstitial()};
+$("resAgain").onclick=function(){sndClick();startQuiz(Q.cfg)};
+$("resSpin").onclick=function(){sndClick();openSpin()};
+$("shareBossBtn").onclick=function(){sndClick();shareBossCard()};
+function shareBossCard(){
+ var cv=document.createElement("canvas");cv.width=1080;cv.height=1080;
+ var c=cv.getContext("2d");
+ var g=c.createLinearGradient(0,0,1080,1080);
+ g.addColorStop(0,"#2a1245");g.addColorStop(.55,"#7c3aed");g.addColorStop(1,"#ec4899");
+ c.fillStyle=g;c.fillRect(0,0,1080,1080);
+ c.textAlign="center";c.fillStyle="#fff";
+ c.font="180px serif";c.fillText("🦉🏆",540,300);
+ c.font="800 92px Arial,sans-serif";c.fillText("BOSS DEFEATED!",540,450);
+ c.font="700 54px Arial,sans-serif";
+ c.fillText("Can you beat 8 questions?",540,560);
+ c.font="700 44px Arial,sans-serif";c.fillStyle="#ffe9a8";
+ c.fillText("⭐ "+S.stars+" stars · Explorer Level "+explorerLevel().level,540,660);
+ c.fillStyle="#fff";c.font="800 48px Arial,sans-serif";
+ c.fillText("Nexa Student Quest",540,800);
+ c.font="700 36px Arial,sans-serif";
+ c.fillText("You earn coins for every correct answer.",540,865);
+ shareCanvas(cv,"nexa-boss-win-card.png","Boss Defeated!",
+  "🏆 Boss Defeated in Nexa Student Quest! Can you beat 8 questions?");
+}
+
+/* ---------- home buttons ---------- */
+$("rewardedAdBtn").onclick=function(){sndClick();watchRewardedAd()};
+$("missionBtn").onclick=function(){sndClick();
+ if(S.dailyDone===todayStr()){toast("Daily Mission done for today. Come back tomorrow for a new mission and a Lucky Spin ticket!");return}
+ startQuiz({mode:"daily",count:5,title:"Daily Mission"})};
+$("placementBtn").onclick=function(){sndClick();startQuiz({mode:"placement",title:"Placement Check"})};
+$("bossBtn").onclick=function(){sndClick();startQuiz({mode:"boss",count:10,title:"Boss Quiz"})};
+$("spinBtn").onclick=function(){sndClick();openSpin()};
+$("petsBtn").onclick=function(){sndClick();renderPets();$("petsOverlay").classList.add("on")};
+$("petStrip").onclick=function(){sndClick();renderPets();$("petsOverlay").classList.add("on")};
+$("petsClose").onclick=function(){sndClick();$("petsOverlay").classList.remove("on");renderHome()};
+$("trophyBtn").onclick=function(){sndClick();renderTrophies();$("trophyOverlay").classList.add("on")};
+$("trophyClose").onclick=function(){sndClick();$("trophyOverlay").classList.remove("on")};
+$("reviewBtn").onclick=function(){sndClick();startQuiz({mode:"review",title:"Review Island"})};
+$("soundBtn").onclick=function(){S.sound=!S.sound;save();renderHome();if(S.sound)sndClick();toast(S.sound?"Sound on":"Sound off")};
+document.querySelectorAll("[data-home]").forEach(function(b){b.onclick=function(){sndClick();renderHome();show("scr-home")}});
+
+
+/* ---------- lucky spin ---------- */
+var SPIN_PRIZES=[10,25,50,15,100,20,40,75];
+var SPIN_COLORS=["#ff8a3d","#1e88e5","#22b573","#ff5d8f","#ffc21c","#7c5cff","#0ea5a4","#ec4899"];
+var wheelRot=0,spinning=false;
+function buildWheel(){
+ var cx=150,cy=150,r=148,paths="";
+ function pt(deg,rad){var a=deg*Math.PI/180;return (cx+rad*Math.sin(a)).toFixed(1)+" "+(cy-rad*Math.cos(a)).toFixed(1)}
+ SPIN_PRIZES.forEach(function(prize,i){
+   var a0=i*45,a1=a0+45,mid=a0+22.5;
+   paths+="<path d='M"+cx+" "+cy+" L"+pt(a0,r)+" A"+r+" "+r+" 0 0 1 "+pt(a1,r)+" Z' fill='"+SPIN_COLORS[i]+"' stroke='#ffffff' stroke-width='3'/>";
+   var tp=pt(mid,102).split(" ");
+   paths+="<text x='"+tp[0]+"' y='"+tp[1]+"' fill='#fff' font-size='21' font-weight='900' font-family='Nunito,sans-serif' text-anchor='middle' dominant-baseline='middle' transform='rotate("+mid+" "+tp[0]+" "+tp[1]+")'>"+prize+"</text>";
+ });
+ $("wheel").innerHTML="<svg viewBox='0 0 300 300' aria-hidden='true'>"+paths+"</svg>";
+}
+function renderSpin(){
+ $("spinInfo").textContent=S.spinTickets>0
+   ?"You have "+S.spinTickets+" spin ticket"+(S.spinTickets>1?"s":"")+". Win bonus coins! You earn coins for every correct answer, and tickets come only from the Daily Mission and Boss Quiz."
+   :"No tickets yet. Finish the Daily Mission or defeat a Boss to earn a Lucky Spin ticket. Tickets are never sold.";
+ var go=$("spinGo");
+ go.disabled=spinning||!spinAvailable();
+ go.textContent=spinning?"Spinning…":S.spinTickets>0?"Use Ticket 🎟️":"No Tickets Yet";
+ go.style.opacity=go.disabled?0.55:1;
+}
+function openSpin(){buildWheel();$("spinResult").textContent="";renderSpin();$("spinOverlay").classList.add("on")}
+$("spinClose").onclick=function(){if(spinning)return;sndClick();$("spinOverlay").classList.remove("on");
+ renderHome();$("resSpin").style.display=spinAvailable()?"":"none"};
+$("spinGo").onclick=function(){
+ if(spinning||!spinAvailable())return;
+ spinning=true;
+ S.spinTickets--;S.lastSpin=todayStr();
+ save();renderSpin();$("spinResult").textContent="";
+ var weights=[22,16,8,20,3,16,10,5],roll=rnd(100),idx=0,acc=0;
+ for(var i=0;i<weights.length;i++){acc+=weights[i];if(roll<acc){idx=i;break}}
+ var targetMod=(360-(idx*45+22.5))%360;
+ var delta=1800+((targetMod-(wheelRot%360))+360)%360;
+ wheelRot+=delta;
+ $("wheel").style.transform="rotate("+wheelRot+"deg)";
+ var ticks=0,tickTimer=setInterval(function(){sndTick();if(++ticks>34)clearInterval(tickTimer)},125);
+ setTimeout(function(){
+   spinning=false;
+   var prize=SPIN_PRIZES[idx];
+   S.coins+=prize;S.totalSpins++;
+   awardBadge("spin");if(S.coins>=300)awardBadge("coins");
+   var newPets=checkPets(true);
+   save();sndCoin();setTimeout(sndWin,200);confetti(prize>=50?150:80);
+   $("spinResult").textContent="🎉 You won "+prize+" coins!"+(newPets.length?" New pet: "+newPets.map(function(x){return x.icon+" "+x.name}).join(", "):"");
+   newPets.forEach(function(pt){queueMoment(pt.icon,"New Pet Unlocked!","I collected "+pt.name+" in Nexa Student Quest!")});
+   if(newPets.length)setTimeout(showNextMoment,900);
+   renderSpin();renderHome();
+ },4750);
+};
+
+/* ---------- pets & trophies ---------- */
+function renderPets(){
+ var grid=$("petGrid");grid.innerHTML="";
+ PETS.forEach(function(pt){
+   var got=pt.test();
+   var b=document.createElement("button");
+   b.className="petcard"+(got?"":" locked")+(S.pet===pt.id?" sel":"");
+   b.innerHTML="<span class='pface'>"+(got?pt.icon:"❔")+"</span>"+(got?pt.name:"???")+
+     "<small>"+(S.pet===pt.id?"Your companion ✓":got?"Tap to choose":pt.how)+"</small>";
+   b.setAttribute("aria-label",got?pt.name+". Tap to choose as your companion":"Locked pet. "+pt.how);
+   b.onclick=function(){
+     if(!got){toast("Locked: "+pt.how);sndBad();return}
+     S.pet=pt.id;save();sndPet();renderPets();renderHome();
+     toast(pt.icon+" "+pt.name+" is now your companion!")};
+   grid.appendChild(b)});
+}
+function renderTrophies(){
+ $("trophyInfo").textContent="You have earned "+S.badges.length+" of "+BADGES.length+" badges. Keep exploring, Explorer!";
+ var grid=$("badgeGrid");grid.innerHTML="";
+ BADGES.forEach(function(b){var d=document.createElement("div");
+   d.className="badge"+(S.badges.indexOf(b.id)>=0?" got":"");
+   d.innerHTML="<div class='bico'>"+b.icon+"</div>"+b.name;grid.appendChild(d)});
+}
+
+/* ---------- grown-ups gate: hold 3 seconds + typed word ----------
+   Required before the Parent Dashboard, report download, certificate,
+   Support and Packs, WhatsApp recommendation and classroom tools.
+   Passing lasts for this session only, while in the parent/teacher area. */
+var gateAction=null,gateWord="",gateHeld=false,gateHoldTimer=null,gateHoldStart=0;
+var GATE_WORDS=["lantern","harbour","meadow","compass","willow","marble","candle","garden","ribbon","pencil"];
+function requireGate(action,label){
+ if(parentGatePassed){action();return}
+ gateAction=action;gateHeld=false;
+ gateWord=GATE_WORDS[rnd(GATE_WORDS.length)];
+ $("gateQ").textContent="This area is for parents and teachers"+(label?" — to "+label:"")+".";
+ $("gateWordWrap").style.display="none";
+ $("gateInput").value="";$("gateErr").textContent="";
+ $("gateHoldFill").style.width="0%";
+ $("gateHold").textContent="Hold for 3 seconds";
+ $("gateOverlay").classList.add("on");
+ setTimeout(function(){$("gateHold").focus()},80);
+}
+function gateHoldBegin(e){
+ if(gateHeld)return;
+ if(e&&e.preventDefault)e.preventDefault();
+ gateHoldStart=Date.now();
+ clearInterval(gateHoldTimer);
+ gateHoldTimer=setInterval(function(){
+  var pct=Math.min(100,(Date.now()-gateHoldStart)/30);
+  $("gateHoldFill").style.width=pct+"%";
+  $("gateHold").textContent="Keep holding… "+Math.ceil((3000-(Date.now()-gateHoldStart))/1000);
+  if(pct>=100){
+   clearInterval(gateHoldTimer);gateHeld=true;
+   $("gateHold").textContent="✓ Held for 3 seconds";
+   $("gateWordQ").innerHTML="<b>Step 2:</b> Type this word: <b>"+gateWord+"</b>";
+   $("gateWordWrap").style.display="";
+   setTimeout(function(){$("gateInput").focus()},60);
+  }
+ },50);
+}
+function gateHoldEnd(){
+ if(gateHeld)return;
+ clearInterval(gateHoldTimer);
+ $("gateHoldFill").style.width="0%";
+ $("gateHold").textContent="Hold for 3 seconds";
+}
+(function(){
+ var hb=$("gateHold");
+ hb.addEventListener("pointerdown",gateHoldBegin);
+ hb.addEventListener("pointerup",gateHoldEnd);
+ hb.addEventListener("pointerleave",gateHoldEnd);
+ hb.addEventListener("pointercancel",gateHoldEnd);
+ hb.addEventListener("keydown",function(e){
+  if((e.key===" "||e.key==="Enter")&&!e.repeat)gateHoldBegin(e)});
+ hb.addEventListener("keyup",function(e){
+  if(e.key===" "||e.key==="Enter")gateHoldEnd()});
+})();
+$("parentsBtn").onclick=function(){sndClick();
+ requireGate(function(){show("scr-parents");renderParents()},"open the Parent Dashboard")};
+$("gateCancel").onclick=function(){gateHoldEnd();gateAction=null;$("gateOverlay").classList.remove("on")};
+$("gateGo").onclick=function(){
+ if(!gateHeld){$("gateErr").textContent="Please hold the button for 3 seconds first.";return}
+ if($("gateInput").value.trim().toLowerCase()===gateWord){
+  $("gateOverlay").classList.remove("on");
+  parentGatePassed=true;
+  var act=gateAction;gateAction=null;
+  if(act)act();
+ }else{$("gateErr").textContent="That word does not match. Please check and try again.";sndBad()}};
+$("gateInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("gateGo").click()});
+
+function renderParents(){
+ $("pCoins").textContent=S.coins;$("pStars").textContent=S.stars;$("pAnswered").textContent=S.answered;
+ $("pLevel").textContent=explorerLevel().level;
+ $("pPets").textContent=unlockedPets().length+"/"+PETS.length;
+ $("pBoss").textContent=S.bossWins;$("pSpins").textContent=S.totalSpins;
+ $("pAccuracy").textContent=S.answered?Math.round(S.correct/S.answered*100)+"%":"—";
+ var wrap=$("pMastery");wrap.innerHTML="";var weakest=null;
+ SUBJECTS.forEach(function(s){var m=masteryOf(s.id),att=(S.mastery[s.id]||{}).attempts||0;
+   if(att>=3&&(!weakest||m<weakest.m))weakest={s:s,m:m};
+   var row=document.createElement("div");row.className="mrow";
+   row.innerHTML="<span class='nm'>"+s.short+"</span><div class='bar'><i style='width:"+m+"%;background:"+s.bar+"'></i></div><span class='pc'>"+m+"%</span>";
+   wrap.appendChild(row)});
+ var due=S.review.filter(function(r){return r.due<=Date.now()}).length;
+ $("pWeak").innerHTML=(weakest?"<b>Focus area:</b> "+weakest.s.short+" ("+weakest.m+"% mastery). A short round on "+weakest.s.name+" each day will help.<br>":"Play a few island rounds to see focus areas here.<br>")+
+   "<b>Review Island:</b> "+S.review.length+" questions saved for spaced review"+(due?", "+due+" ready today.":".")+"<br>"+
+   "<b>Badges:</b> "+S.badges.length+" of "+BADGES.length+" earned · <b>Streak:</b> "+S.streak+" day(s) · <b>Explorer Level:</b> "+explorerLevel().level+".<br>"+
+   "<b>Pets collected:</b> "+unlockedPets().map(function(x){return x.icon+" "+x.name}).join(", ")+". <b>Bosses defeated:</b> "+S.bossWins+". You earn coins for every correct answer.";
+ $("pProof").innerHTML="<b>Progress proof:</b> "+ageLevelText()+" · "+progressProofText()+".";
+ $("recommendWa").href="https://wa.me/?text="+encodeURIComponent(recommendText(false));
+ applyPortal();renderParentAds();renderPackButtons("parentPackButtons",["school","worksheets","family","support","whitelabel"]);
+}
+$("reportBtn").onclick=function(){if(!parentGatePassed){requireGate(function(){$("reportBtn").click()},"download the progress report");return}
+ var lines=["NEXA STUDENT QUEST — PROGRESS REPORT","By Nexa Creative Studio","Date: "+new Date().toLocaleDateString(),"",
+  "Group and level: "+ageDetailText(),"Coins: "+S.coins,"Stars: "+S.stars,
+  "Questions answered: "+S.answered,"Accuracy: "+(S.answered?Math.round(S.correct/S.answered*100)+"%":"—"),
+  "Learning streak: "+S.streak+" day(s)","","MASTERY BY SUBJECT"];
+ SUBJECTS.forEach(function(s){lines.push("- "+s.short+": "+masteryOf(s.id)+"% ("+((S.mastery[s.id]||{}).attempts||0)+" questions, "+(S.rounds[s.id]||0)+" rounds)")});
+ lines.push("","Badges earned: "+(S.badges.length?S.badges.map(function(id){return BADGES.filter(function(b){return b.id===id})[0].name}).join(", "):"none yet"));
+ lines.push("Questions in spaced review: "+S.review.length);
+ lines.push("Explorer level: "+explorerLevel().level+" ("+explorerXP()+" XP)");
+ lines.push("Pets collected: "+unlockedPets().map(function(x){return x.name}).join(", "));
+ lines.push("Boss quizzes defeated: "+S.bossWins+" of "+S.bossPlays+" played");
+ lines.push("Lucky spins: "+S.totalSpins);
+ lines.push("","You earn coins for every correct answer. Coins are not money. No ads on children's game screens, no chat, no personal data.");
+ var blob=new Blob([lines.join("\n")],{type:"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="nexa-student-quest-report.txt";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Report downloaded")};
+
+/* ---------- teacher mode (behind the grown-ups gate, no login) ---------- */
+var tSel=$("tSubject");
+SUBJECTS.forEach(function(s){var o=document.createElement("option");o.value=s.id;o.textContent=s.name;tSel.appendChild(o)});
+var mixed=document.createElement("option");mixed.value="";mixed.textContent="Mixed Subjects";tSel.insertBefore(mixed,tSel.firstChild);
+function openTeacher(){
+ $("tAge").value=String(S.age);
+ $("tTeam").value=S.teamName||"";
+ if(S.challengeCode)$("tCode").innerHTML="<b>Class challenge code:</b> "+escapeHtml(S.challengeCode)+
+  "<br>Write it on the board. Finished assignments join the local leaderboard below.";
+ show("scr-teacher");renderTeacherData();
+ renderPackButtons("teacherPackButtons",["school","worksheets","whitelabel"]);
+}
+$("teacherBtn").onclick=function(){sndClick();
+ requireGate(openTeacher,"open Teacher Mode and classroom tools")};
+function teacherCfg(){
+ S.teamName=$("tTeam").value.trim();save();
+ return{mode:"teacher",subject:$("tSubject").value||null,age:+$("tAge").value,
+  count:+$("tCount").value,title:"Class Assignment"};
+}
+$("tMake").onclick=function(){sndClick();
+ if(!parentGatePassed){requireGate(function(){$("tMake").click()},"use classroom tools");return}
+ var code="NEXA-"+($("tSubject").value||"MIX").toUpperCase().slice(0,4)+"-"+
+  AGES[+$("tAge").value].level.toUpperCase().replace(/ /g,"")+"-"+(1000+rnd(9000));
+ S.challengeCode=code;S.teamName=$("tTeam").value.trim();save();
+ $("tCode").innerHTML="<b>Class challenge code:</b> "+code+
+  "<br>Write it on the board. Start the assignment here; finished teams join the local leaderboard by stars."};
+$("tSheet").onclick=function(){sndClick();
+ if(!parentGatePassed){requireGate(function(){$("tSheet").click()},"use classroom tools");return}
+ var cfg=teacherCfg();var qs=buildQuestions(cfg);save();
+ var lines=["NEXA STUDENT QUEST — CLASS WORKSHEET","By Nexa Creative Studio",
+  "Subject: "+(cfg.subject?subjById(cfg.subject).name:"Mixed Subjects")+" · "+ageDetailText(cfg.age),
+  "Name: ______________________    Date: ______________",""];
+ qs.forEach(function(q,i){lines.push((i+1)+". "+q.q);
+   q.options.forEach(function(o,j){lines.push("   "+"ABCD"[j]+") "+o)});lines.push("")});
+ lines.push("","— ANSWER KEY (teacher only) —");
+ qs.forEach(function(q,i){lines.push((i+1)+". "+q.answer+" — "+q.why)});
+ var blob=new Blob([lines.join("\n")],{type:"text/plain"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="nexa-student-quest-worksheet.txt";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Worksheet downloaded")};
+$("tPrintPack").onclick=function(){sndClick();
+ if(!parentGatePassed){requireGate(function(){$("tPrintPack").click()},"use classroom tools");return}
+ var cfg=teacherCfg();
+ if(!cfg.subject){toast("Choose one subject first, then print the 10-worksheet pack.");$("tSubject").focus();return}
+ cfg.count=8;
+ var html="",keys=[];
+ for(var w=1;w<=10;w++){
+  var qs=buildQuestions(cfg);
+  html+="<section class='worksheet'><h1>Nexa Student Quest — Worksheet "+w+" of 10</h1>"+
+   "<p>"+escapeHtml(subjById(cfg.subject).name)+" · "+escapeHtml(ageDetailText(cfg.age))+"</p>"+
+   "<p>Name: ______________________&nbsp;&nbsp;Date: ______________</p><ol>";
+  qs.forEach(function(q){
+   html+="<li>"+escapeHtml(q.q)+"<br>"+
+    q.options.map(function(o,j){return "ABCD"[j]+") "+escapeHtml(o)}).join("&nbsp;&nbsp;&nbsp;")+"</li>"});
+  html+="</ol><p>You earn coins for every correct answer in the game.</p></section>";
+  keys.push("<section class='worksheet'><h2>Answer Key — Worksheet "+w+" (teacher only)</h2><ol>"+
+   qs.map(function(q){return "<li>"+escapeHtml(q.answer)+" — "+escapeHtml(q.why)+"</li>"}).join("")+"</ol></section>");
+ }
+ save();
+ $("printPack").innerHTML=html+keys.join("");
+ toast("Print pack ready: 10 worksheets, one subject, with answer keys.");
+ setTimeout(function(){window.print()},150)};
+function renderTeacherData(){
+ var log=Array.isArray(S.classLog)?S.classLog:[];
+ var wrap=$("tClassData");if(!wrap)return;
+ if(!log.length){wrap.innerHTML="<div class='note'>No finished class assignments on this device yet. Start an assignment above and results will appear here.</div>"}
+ else{
+  var answered=log.reduce(function(n,e){return n+e.total},0);
+  var correct=log.reduce(function(n,e){return n+e.score},0);
+  wrap.innerHTML="<div class='note'><b>"+log.length+" assignment(s)</b> · "+answered+
+   " questions answered · "+correct+" correct ("+(answered?Math.round(correct/answered*100):0)+"% accuracy)</div>"+
+   log.slice(-8).reverse().map(function(e){
+    return "<div class='classrow'><span>"+escapeHtml(e.team)+" · "+escapeHtml(e.subject)+
+     "<br><small>"+escapeHtml(e.level)+"</small></span><span>"+e.score+"/"+e.total+
+     " · "+"⭐".repeat(e.stars)+"</span></div>"}).join("");
+ }
+ var board=Array.isArray(S.leaderboard)?S.leaderboard:[];
+ var lb=$("tLeaderboard");
+ if(lb)lb.innerHTML=board.length?board.slice(0,10).map(function(e,i){
+   return "<div class='classrow'><span>"+(i+1)+". "+escapeHtml(e.team)+
+    (e.code?" <small>("+escapeHtml(e.code)+")</small>":"")+"</span><span>⭐ "+e.stars+
+    " · "+e.score+"/"+e.total+"</span></div>"}).join("")
+  :"<div class='note'>No leaderboard entries yet. Make a class challenge code, then finish an assignment.</div>";
+}
+$("tCsv").onclick=function(){sndClick();
+ if(!parentGatePassed){requireGate(function(){$("tCsv").click()},"use classroom tools");return}
+ var log=Array.isArray(S.classLog)?S.classLog:[];
+ if(!log.length){toast("No class data to export yet.");return}
+ function cell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+ var rows=[["date","challenge_code","team","subject","level","score","total","stars"].join(",")];
+ log.forEach(function(e){rows.push([e.date,e.code,e.team,e.subject,e.level,e.score,e.total,e.stars].map(cell).join(","))});
+ var blob=new Blob([rows.join("\n")],{type:"text/csv"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="nexa-student-quest-class-data.csv";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast("Class data exported as CSV")};
+$("tClearData").onclick=function(){sndClick();
+ if(!parentGatePassed){requireGate(function(){$("tClearData").click()},"use classroom tools");return}
+ S.classLog=[];S.leaderboard=[];save();renderTeacherData();
+ toast("Class data cleared on this device")};
+$("tStart").onclick=function(){sndClick();
+ if(!parentGatePassed){requireGate(function(){$("tStart").click()},"use classroom tools");return}
+ startQuiz(teacherCfg())};
+
+
+/* ---------- group / level selection + settings ---------- */
+var uiGroup=null; /* group card currently opened in the picker */
+function renderAgeOptions(containerId,onPick){
+ var wrap=$(containerId);wrap.innerHTML="";
+ if(uiGroup==null)uiGroup=groupOfAge(S.age);
+ var groups=document.createElement("div");groups.className="groupopts";
+ GROUPS.forEach(function(g){
+  var b=document.createElement("button");
+  b.className="groupcard"+(uiGroup===g.id?" sel":"");
+  b.setAttribute("aria-pressed",uiGroup===g.id?"true":"false");
+  b.setAttribute("aria-label",g.name+" ("+g.ages+")");
+  b.innerHTML="<span class='gemoji' aria-hidden='true'>"+g.emoji+"</span><b>"+g.name+
+   "</b><small>("+g.ages+")</small><small>"+g.desc+"</small>";
+  b.onclick=function(){sndClick();
+   if(g.id==="little"){uiGroup="little";onPick(0)}
+   else{uiGroup="student";renderAgeOptions(containerId,onPick)}};
+  groups.appendChild(b)});
+ wrap.appendChild(groups);
+ if(uiGroup==="student"){
+  var hint=document.createElement("p");hint.className="levelhint";
+  hint.textContent="Students — choose your question level:";
+  wrap.appendChild(hint);
+  [1,2,3].forEach(function(i){
+   var a=AGES[i],b=document.createElement("button");
+   b.className="ageopt"+(i===S.age?" sel":"");
+   b.setAttribute("aria-label","Students, ages "+a.label+", "+a.level+" level");
+   b.innerHTML="<span class='aemoji' aria-hidden='true'>"+a.emoji+"</span><span><b>Ages "+a.label+"</b>"+
+     "<span class='alevel'>"+a.level+(a.sub!==a.level?" · "+a.sub:"")+"</span>"+
+     "<small>"+a.desc+"</small></span>"+(i===S.age?"<span class='acheck'>✓</span>":"");
+   b.onclick=function(){onPick(i)};
+   wrap.appendChild(b)});
+ }else{
+  var note=document.createElement("p");note.className="levelhint";
+  note.textContent="Little Explorers play at Starter level, with read-aloud on.";
+  wrap.appendChild(note);
+ }
+}
+function chooseAge(i,fromSettings){
+ S.age=i;S.group=groupOfAge(i);S.ageChosen=true;save();sndGood();confetti(60);
+ $("ageOverlay").classList.remove("on");
+ if(fromSettings)$("settingsOverlay").classList.remove("on");
+ renderHome();applyA11y();
+ toast(AGES[i].emoji+" "+ageLevelText()+" selected. All questions will match this level!");
+ if(!S.tutorialSeen)setTimeout(openTut,450);
+}
+function openAgeGate(){
+ uiGroup=groupOfAge(S.age);
+ renderAgeOptions("ageOpts",function(i){chooseAge(i,false)});
+ $("ageOverlay").classList.add("on");
+}
+function portalActive(){return PORTAL||S.portalMode}
+function applyPortal(){
+ var on=portalActive();
+ document.body.classList.toggle("portal",on);
+ var pb=$("parentBannerAd");if(pb&&on)pb.classList.remove("on");
+ var sa=$("studentAdArea");if(sa&&on)sa.classList.remove("on");
+ var pn=$("portalNote");if(pn)pn.textContent=on?"🌐 Portal Mode is ON — external links hidden.":"";
+ if(on)stopSpeaking();
+}
+function openSettings(){
+ uiGroup=groupOfAge(S.age);
+ renderAgeOptions("settingsAgeOpts",function(i){chooseAge(i,true)});
+ $("settingsSound").textContent=S.sound?"🔊 Sound: On":"🔇 Sound: Off";
+ $("settingsPortal").textContent=portalActive()?"🌐 Portal Mode: On":"🌐 Portal Mode: Off";
+ applyA11y();
+ $("settingsOverlay").classList.add("on");
+}
+$("settingsBtn").onclick=function(){sndClick();openSettings()};
+$("ageChangeBtn").onclick=function(){sndClick();openSettings()};
+$("settingsClose").onclick=function(){sndClick();$("settingsOverlay").classList.remove("on")};
+$("settingsSound").onclick=function(){S.sound=!S.sound;save();renderHome();openSettings();if(S.sound)sndClick()};
+$("settingsReadAloud").onclick=function(){S.readAloud=!readAloudEnabled();save();applyA11y();
+ toast(S.readAloud?"Read aloud on":"Read aloud off");if(!S.readAloud)stopSpeaking()};
+$("settingsLargeText").onclick=function(){S.largeText=!S.largeText;save();applyA11y();
+ toast(S.largeText?"Large text on":"Large text off")};
+$("settingsContrast").onclick=function(){S.highContrast=!S.highContrast;save();applyA11y();
+ toast(S.highContrast?"High contrast on":"High contrast off")};
+$("settingsTut").onclick=function(){sndClick();$("settingsOverlay").classList.remove("on");openTut()};
+$("settingsPortal").onclick=function(){sndClick();
+ if(PORTAL){toast("Portal Mode is on for this link and cannot be turned off here.");return}
+ requireGate(function(){
+  S.portalMode=!S.portalMode;save();applyPortal();renderHome();openSettings();
+  toast(S.portalMode?"🌐 Portal Mode ON — support, recommendations, sharing and external links hidden":"Portal Mode off");
+ },"change Portal Mode")};
+
+/* ---------- recommend + progress proof + certificate ---------- */
+function progressProofText(){
+ var lv=explorerLevel();
+ return "Explorer Level "+lv.level+" · "+S.stars+" stars · "+S.coins+" coins · "+
+  S.badges.length+" badges · "+unlockedPets().length+" pets · "+S.streak+"-day streak · "+
+  (S.answered?Math.round(S.correct/S.answered*100)+"% accuracy over "+S.answered+" questions":"just getting started");
+}
+function recommendText(teacher){
+ if(teacher)return "Assalamu Alaikum, I recommend Nexa Student Quest by Nexa Creative Studio for classroom learning. "+
+  "It has two groups — Little Explorers (ages 3–8) and Students (ages 9–18+) with Medium, High and Challenge levels — five subjects (Math, English, Science, Geography, Logic), "+
+  "class challenge codes, a local leaderboard by stars and printable worksheets with answer keys. It is safe for students: no ads on children's game screens, no chat, no personal data and no student accounts. "+
+  "For details, contact Nexa Creative Studio on WhatsApp: +92 303 0058814";
+ return "Assalamu Alaikum, I recommend Nexa Student Quest by Nexa Creative Studio for children's learning. "+
+  "My child is learning at "+ageLevelText()+" and the progress proof is: "+progressProofText()+". "+
+  "It covers Math, English, Science, Geography and Logic with daily missions, pets, boss quizzes and a parent progress report. "+
+  "It is completely safe: no ads on children's game screens, no chat and no personal data. You earn coins for every correct answer. "+
+  "For details, contact Nexa Creative Studio on WhatsApp: +92 303 0058814";
+}
+function copyText(text,msg){
+ function done(){toast(msg)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(text).then(done,function(){fallback()});
+ }else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;
+   ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+   ta.select();try{document.execCommand("copy");done()}catch(e){toast(text)}ta.remove()}
+}
+$("recommendCopy").onclick=function(){sndClick();
+ if(portalActive()){toast("Recommendations are hidden in Portal Mode.");return}
+ if(!parentGatePassed){requireGate(function(){$("recommendCopy").click()},"copy a recommendation");return}
+ copyText(recommendText(false),"Recommendation message copied — paste it anywhere!")};
+$("recommendWa").addEventListener("click",function(e){
+ if(portalActive()){e.preventDefault();toast("Recommendations are hidden in Portal Mode.");return}
+ if(!parentGatePassed){e.preventDefault();
+  requireGate(function(){window.open($("recommendWa").href,"_blank","noopener")},"recommend on WhatsApp")}});
+$("teacherRecommend").onclick=function(){sndClick();
+ if(portalActive()){toast("Recommendations are hidden in Portal Mode.");return}
+ if(!parentGatePassed){requireGate(function(){$("teacherRecommend").click()},"copy a teacher recommendation");return}
+ copyText(recommendText(true),"Teacher recommendation copied — paste it anywhere!")};
+$("certBtn").onclick=function(){sndClick();
+ if(!parentGatePassed){requireGate(function(){$("certBtn").click()},"download the certificate");return}
+ makeCertificate()};
+$("certShareBtn").onclick=function(){sndClick();
+ if(portalActive()){toast("Sharing is hidden in Portal Mode.");return}
+ if(!parentGatePassed){requireGate(function(){$("certShareBtn").click()},"share the certificate");return}
+ shareCertificate()};
+function buildCertificateCanvas(){
+ var typedName=($("certName").value||"").trim();
+ var name=typedName||"Super Explorer";
+ var lv=explorerLevel();
+ var best=null;SUBJECTS.forEach(function(x){var m=masteryOf(x.id);
+   if((S.mastery[x.id]||{}).attempts>=3&&(!best||m>best.m))best={s:x,m:m}});
+ var cv=document.createElement("canvas");cv.width=1200;cv.height=850;
+ var c=cv.getContext("2d");
+ var g=c.createLinearGradient(0,0,1200,850);
+ g.addColorStop(0,"#e8fbff");g.addColorStop(0.6,"#fff8dc");g.addColorStop(1,"#ffe9f3");
+ c.fillStyle=g;c.fillRect(0,0,1200,850);
+ c.strokeStyle="#0d3b66";c.lineWidth=10;c.strokeRect(28,28,1144,794);
+ c.strokeStyle="#ffc21c";c.lineWidth=4;c.strokeRect(52,52,1096,746);
+ c.textAlign="center";
+ c.font="64px serif";c.fillText("🦉  🏆  "+petById(S.pet).icon,600,138);
+ c.fillStyle="#0d3b66";c.font="800 54px Georgia,serif";
+ c.fillText("Certificate of Achievement",600,212);
+ c.fillStyle="#5b7a94";c.font="700 26px Arial,sans-serif";
+ c.fillText("Nexa Student Quest · by Nexa Creative Studio",600,254);
+ c.fillStyle="#17324f";c.font="italic 28px Georgia,serif";
+ c.fillText("This certificate is proudly presented to",600,322);
+ c.fillStyle="#7c3aed";c.font="800 64px Georgia,serif";
+ c.fillText(name,600,398);
+ c.strokeStyle="#ffc21c";c.lineWidth=4;
+ c.beginPath();c.moveTo(330,424);c.lineTo(870,424);c.stroke();
+ c.fillStyle="#17324f";c.font="700 27px Arial,sans-serif";
+ c.fillText("for outstanding learning at "+ageLevelText(),600,478);
+ c.font="700 25px Arial,sans-serif";c.fillStyle="#0c6b3a";
+ c.fillText("Explorer Level "+lv.level+"   ·   ⭐ "+S.stars+" stars   ·   🪙 "+S.coins+" coins   ·   🏅 "+S.badges.length+" badges",600,532);
+ c.fillStyle="#17324f";c.font="700 24px Arial,sans-serif";
+ c.fillText(best?("Strongest subject: "+best.s.name+" with "+best.m+"% mastery")
+   :"Keep exploring all five learning islands!",600,580);
+ c.fillText("Pets collected: "+unlockedPets().map(function(x){return x.icon}).join(" ")+"   ·   Learning streak: "+S.streak+" day(s)",600,626);
+ c.fillStyle="#5b7a94";c.font="700 22px Arial,sans-serif";
+ c.fillText("Date: "+new Date().toLocaleDateString(),330,742);
+ c.fillText("Nexa Creative Studio",870,742);
+ c.strokeStyle="#0d3b66";c.lineWidth=2;
+ c.beginPath();c.moveTo(730,712);c.lineTo(1010,712);c.stroke();
+ c.font="italic 26px Georgia,serif";c.fillStyle="#0d3b66";
+ c.fillText("Nori the Owl",870,700);
+ return cv;
+}
+function makeCertificate(){
+ var cv=buildCertificateCanvas();
+ var a=document.createElement("a");
+ a.href=cv.toDataURL("image/png");
+ a.download="nexa-student-quest-certificate.png";a.click();
+ confetti(130);sndWin();toast("Certificate downloaded — ready to print and frame!");
+}
+function shareCertificate(){
+ var typedName=($("certName").value||"").trim();
+ var text="🏅 Nexa Student Quest Certificate of Achievement — Explorer Level "+
+  explorerLevel().level+", "+S.stars+" stars. You earn coins for every correct answer!"+
+  (typedName?" Well done, "+typedName+"!":"");
+ shareCanvas(buildCertificateCanvas(),"nexa-student-quest-certificate.png",
+  "Nexa Student Quest Certificate",text);
+}
+
+/* ---------- tutorial ---------- */
+var TUT=[
+ {t:"Welcome, Explorer!",x:"This is Nexa Student Quest by Nexa Creative Studio. I am Nori the Owl — learn, play and collect shiny coins on five learning islands."},
+ {t:"Your group & level",x:"At the start you choose your group: Little Explorers (ages 3–8) with read-aloud, or Students (ages 9–18+) at Medium, High or Challenge level. All questions match your level. Change it anytime in Settings."},
+ {t:"Choose an island",x:"Tap Math, English, Science, Geography or Logic Island. Fill the level dots, raise your mastery and grow your Explorer Level."},
+ {t:"Answer fast, earn coins",x:"Tap the correct answer. You earn coins for every correct answer — with bonus coins for answer streaks and fast answers! Tap Read aloud to hear a question."},
+ {t:"Boss Quiz & Lucky Spin",x:"Answer 8 questions correctly to defeat the Boss before your 3 hearts run out. Finish the Daily Mission or defeat a Boss to earn a Lucky Spin ticket."},
+ {t:"Collect pets",x:"Unlock 8 cute pets by learning, keeping your streak and defeating bosses. Choose your favourite companion in My Pets."},
+ {t:"Daily Mission & Review",x:"Finish the Daily Mission every day to grow your streak, and visit Review Island to practise questions again so you never forget."},
+ {t:"Grown-ups area",x:"Parents and teachers have their own buttons, protected by a grown-ups-only gate: hold for 3 seconds, then type a word."}];
+var tutIdx=0;
+function showTut(i){tutIdx=i;$("tutTitle").textContent=TUT[i].t;$("tutText").textContent=TUT[i].x;
+ $("tutNext").textContent=i===TUT.length-1?"Start Playing ▶":"Next ➜";
+ $("tutDots").innerHTML=TUT.map(function(_,j){return "<i class='"+(j===i?"on":"")+"'></i>"}).join("")}
+function openTut(){$("tutOverlay").classList.add("on");showTut(0)}
+function closeTut(){$("tutOverlay").classList.remove("on");S.tutorialSeen=true;save()}
+$("tutNext").onclick=function(){sndClick();if(tutIdx<TUT.length-1)showTut(tutIdx+1);else closeTut()};
+$("tutSkip").onclick=function(){sndClick();closeTut()};
+$("replayTut").onclick=function(){sndClick();openTut()};
+
+/* ---------- init ---------- */
+if(!Array.isArray(S.classLog))S.classLog=[];
+if(!Array.isArray(S.leaderboard))S.leaderboard=[];
+if(!S.group)S.group=groupOfAge(S.age);
+applyWhiteLabel();
+applyPortal();
+applyA11y();
+checkPets(false);
+if(!petById(S.pet).test())S.pet="pip";
+renderHome();
+setTimeout(openAgeGate,350);
+document.addEventListener("keydown",function(e){
+ var tag=(e.target&&e.target.tagName)||"";
+ if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA")return;
+ var quizOn=$("scr-quiz").classList.contains("on");
+ if(quizOn&&Q&&!Q.answered){
+  var keys=["1","2","3","4"],letters=["a","b","c","d"];
+  var idx=keys.indexOf(e.key);
+  if(idx<0)idx=letters.indexOf(String(e.key).toLowerCase());
+  if(idx>=0){var b=document.querySelectorAll(".opt")[idx];if(b)b.click();return}
+  if(e.key.indexOf("Arrow")===0){
+   e.preventDefault();
+   var opts=Array.prototype.slice.call(document.querySelectorAll(".opt"));
+   var cur=opts.indexOf(document.activeElement);
+   var step=(e.key==="ArrowRight"||e.key==="ArrowDown")?1:-1;
+   var next=opts[(cur+step+opts.length)%opts.length]||opts[0];
+   if(next)next.focus();
+   return;
+  }
+ }
+ if(e.key==="Enter"&&quizOn&&Q&&Q.answered&&$("nextBtn").style.display!=="none"&&
+    !(e.target&&e.target.tagName==="BUTTON"))$("nextBtn").click();
+ if(e.key==="Escape"){
+  ["petsOverlay","trophyOverlay","spinOverlay","settingsOverlay","momentOverlay"].forEach(function(id){
+   $(id).classList.remove("on")});
+  if(momentCurrent)momentCurrent=null;
+  if(quizOn)$("pauseOverlay").classList.add("on");
+ }});
+</script>
+</body>
+</html>
